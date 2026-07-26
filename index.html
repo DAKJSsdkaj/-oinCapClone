@@ -1,0 +1,2935 @@
+<!DOCTYPE html><html lang="en" data-scrapbook-source="https://coinspriority.cc/" data-scrapbook-create="20260725212312393" data-scrapbook-title="CoinMarketCap Community Listing Vote"><head>
+
+<meta name="description" id="metaDesc" content="Vote for your favorite token to be listed on CoinMarketCap. Community-driven token listing platform.">
+<meta property="og:site_name" content="CoinMarketCap">
+<meta property="og:type" content="website">
+<meta property="og:title" id="ogTitle" content="CoinMarketCap Community Listing Vote">
+<meta property="og:description" id="ogDesc" content="Vote for your favorite token to be listed on CoinMarketCap.">
+<meta property="og:url" id="ogUrl" content="">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" id="twTitle" content="CoinMarketCap Community Listing Vote">
+<meta name="twitter:description" id="twDesc" content="Vote for your favorite token to be listed on CoinMarketCap.">
+<meta charset="UTF-8">
+<script defer charset="UTF-8" type="text/javascript" src="./eb9e28072a.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinMarketCap Community Listing Vote</title>
+<meta name="robots" content="index, follow">
+<link rel="icon" href="favicon.ico">
+<link rel="shortcut icon" href="favicon.ico">
+<style>
+  @import url("css2.css");
+
+  :root {
+    /* CoinMarketCap DARK theme */
+    --bg-page: #0D1421;
+    --bg-soft: #17202E;
+    --bg-card: #131C2A;
+    --bg-hover: #1E2735;
+    --bg-chip: #1B2635;
+    --border: #222D3D;
+    --border-strong: #2F3D52;
+    --text-1: #FFFFFF;
+    --text-2: #B7BDC6;
+    --text-3: #808A9D;
+    --text-4: #6B7280;
+    /* CoinMarketCap brand blue (primary CTA accent) */
+    --green: #3861FB;
+    --green-h: #4C72FF;
+    --green-d: #1B40E5;
+    --green-dd: #122EAB;
+    --green-bg: rgba(56,97,251,0.15);
+    --green-border: rgba(56,97,251,0.35);
+    --up: #16C784;
+    --down: #EA3943;
+    --red: #EA3943;
+    --red-bg: rgba(234,57,67,0.15);
+    --blue: #3861FB;
+    --yellow: #F0B90B;
+    --dark: #0A0C12;
+    --r: 6px;
+    --r-lg: 10px;
+    --r-xl: 14px;
+    --shadow-sm: 0 1px 2px rgba(13,20,33,0.04);
+    --shadow-md: 0 4px 12px rgba(13,20,33,0.06);
+    /* Skeuomorphic 3D bottom-edge — primary green */
+    --skeu-green:        0 3px 0 0 var(--green-d);
+    --skeu-green-hover:  0 3px 0 0 var(--green-d);
+    --skeu-green-active: 0 0 0 0 var(--green-d);
+    /* Skeuomorphic 3D bottom-edge — secondary (dark buttons) */
+    --skeu-light:        0 2px 0 0 #0A0C12;
+    --skeu-light-hover:  0 2px 0 0 #060810;
+    --skeu-light-active: 0 0 0 0 #0A0C12;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-page);
+    color: var(--text-1);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg-page); }
+  ::-webkit-scrollbar-thumb { background: #2F3340; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #444958; }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ═══ DARK PROMO STRIP (top of page) ═══ */
+  .promo-strip {
+    background: var(--dark);
+    color: #fff;
+    position: relative;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+  }
+  .promo-inner {
+    width: 100%; margin: 0 auto;
+    padding: 8px 56px 8px 24px;
+    font-size: 13px;
+    display: flex; align-items: center; gap: 6px;
+    text-align: left;
+  }
+  .promo-strip .megaphone {
+    display: inline-block;
+    transform: rotate(-12deg);
+  }
+  .promo-strip b { color: var(--green); font-weight: 700; }
+  .promo-strip a { color: #fff; display: inline-flex; align-items: center; gap: 6px; }
+  .promo-strip a:hover b { text-decoration: underline; }
+  .promo-close {
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: rgba(255,255,255,0.55); cursor: pointer;
+    padding: 4px; display: flex; align-items: center;
+    transition: color 0.15s;
+  }
+  .promo-close:hover { color: #fff; }
+
+  /* ═══ TOP TICKER STRIP ═══ */
+  .ticker-strip {
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .ticker-inner {
+    width: 100%; margin: 0 auto; padding: 6px 24px;
+    display: flex; align-items: center; gap: 16px; white-space: nowrap;
+  }
+  .ticker-metrics {
+    display: flex; align-items: center; gap: 22px;
+    overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0;
+  }
+  .ticker-metrics::-webkit-scrollbar { display: none; }
+  .ticker-item { display: inline-flex; align-items: center; gap: 6px; }
+  .ticker-item strong { color: var(--text-1); font-weight: 600; }
+  .ticker-up { color: var(--up); font-weight: 600; font-size: 11px; }
+  .ticker-down { color: var(--down); font-weight: 600; font-size: 11px; }
+  .ticker-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-4); flex-shrink: 0; }
+  .ticker-actions {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+
+  /* ═══ HEADER ═══ */
+  .header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    width: 100%; margin: 0 auto; padding: 0 24px;
+    height: 64px; display: flex; align-items: center; gap: 0;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 8px;
+    margin-right: 28px; flex-shrink: 0;
+  }
+  .logo-img { width: 26px; height: 26px; display: block; flex-shrink: 0; }
+  .logo-text {
+    font-weight: 700; font-size: 17px; color: var(--text-1);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-main {
+    display: flex; align-items: center; gap: 0; flex: 1;
+  }
+  .nav-main a {
+    color: var(--text-1); font-size: 14px; font-weight: 500;
+    padding: 0 14px; height: 64px; display: flex; align-items: center; gap: 4px;
+    transition: color 0.15s; white-space: nowrap; position: relative;
+  }
+  .nav-main a:hover { color: var(--blue); }
+  .nav-main a.active { color: var(--blue); font-weight: 600; }
+  .nav-chev { width: 12px; height: 12px; opacity: 0.5; }
+
+  .header-right {
+    display: flex; align-items: center; gap: 16px; margin-left: auto; flex-shrink: 0;
+  }
+  .header-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 500; color: var(--text-2);
+    transition: color 0.15s;
+  }
+  .header-link:hover { color: var(--text-1); }
+  .header-link .candy-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #B95DEA 0%, #6A1FA8 60%);
+    display: inline-block;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .header-link .star { color: var(--yellow); font-size: 13px; line-height: 1; }
+  .header-link .dot {
+    width: 7px; height: 7px; border-radius: 50%; display: inline-block;
+  }
+  .header-link .dot-up { background: var(--up); }
+  .search-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    padding: 8px 12px; border-radius: var(--r-lg);
+    color: var(--text-3); font-size: 13px;
+    width: 260px; cursor: pointer; transition: all 0.15s;
+  }
+  .search-pill:hover { border-color: var(--border-strong); }
+  .search-pill kbd {
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 1px 7px; border-radius: 4px;
+    font-family: inherit; font-size: 12px; color: var(--text-3);
+    margin-left: auto; line-height: 1.3;
+  }
+  .btn-currency {
+    background: transparent; border: none; color: var(--text-2);
+    padding: 8px 10px; font-size: 13px; font-weight: 500;
+    cursor: pointer; display: flex; align-items: center; gap: 4px;
+    border-radius: var(--r); transition: background 0.15s;
+  }
+  .btn-currency:hover { background: var(--bg-soft); }
+  .btn-icon {
+    background: var(--bg-card); border: 1px solid var(--border); color: var(--text-2);
+    padding: 7px; cursor: pointer; display: flex; align-items: center;
+    border-radius: var(--r); transition: box-shadow 0.08s ease, transform 0.08s ease, background 0.12s;
+    box-shadow: var(--skeu-light);
+    margin-bottom: 2px;
+  }
+  .btn-icon:hover { color: var(--text-1); background: var(--bg-soft); }
+  .btn-icon:active {
+    transform: translateY(2px); box-shadow: var(--skeu-light-active);
+  }
+  .btn-login {
+    background: var(--bg-card); border: 1px solid var(--border); color: var(--text-1);
+    padding: 7px 16px; border-radius: var(--r); font-weight: 600; font-size: 13px;
+    cursor: pointer; font-family: inherit;
+    transition: box-shadow 0.08s ease, transform 0.08s ease, background 0.12s;
+    box-shadow: var(--skeu-light);
+    margin-bottom: 2px;
+  }
+  .btn-login:hover { background: var(--bg-soft); }
+  .btn-login:active {
+    transform: translateY(2px); box-shadow: var(--skeu-light-active);
+  }
+  .btn-connect, .btn-signup {
+    background: var(--blue); color: #fff; border: none;
+    padding: 8px 16px; border-radius: var(--r); font-weight: 600; font-size: 13px;
+    cursor: pointer; font-family: inherit;
+    transition: background 0.15s, opacity 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-connect:hover, .btn-signup:hover { opacity: 0.9; }
+  .btn-connect:active, .btn-signup:active { opacity: 0.8; }
+
+  /* ═══ SUB-NAV (under main header, DexScan-style) ═══ */
+  .sub-nav {
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0;
+    padding: 0 24px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .sub-nav::-webkit-scrollbar { display: none; }
+  .sub-nav-item {
+    color: var(--text-2); font-size: 13px; font-weight: 500;
+    padding: 12px 14px; cursor: pointer; transition: color 0.15s;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    position: relative;
+  }
+  .sub-nav-item:hover { color: var(--text-1); }
+  .sub-nav-item.active { color: var(--text-1); font-weight: 600; }
+  .sub-nav-item.active::after {
+    content: ''; position: absolute; bottom: -1px; left: 14px; right: 14px;
+    height: 2px; background: var(--green); border-radius: 1px 1px 0 0;
+  }
+  .sub-nav-item::before {
+    content: ''; display: inline-block; width: 14px; height: 14px;
+    background: var(--green); border-radius: 3px;
+    mask: url("") center/contain no-repeat;
+  }
+
+  /* ═══ WARNING BANNER ═══ */
+  .warning-banner {
+    background: #433936;
+    
+    padding: 3px 56px 3px 24px;
+    text-align: center; font-size: 12px; color: var(--text-2);
+    position: relative;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .warning-banner strong { color: var(--text-1); font-weight: 600; }
+  .warning-link { color: var(--green); font-weight: 500; }
+  .warning-link:hover { text-decoration: underline; }
+  .warning-close {
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--text-3); cursor: pointer;
+    padding: 4px; display: flex; align-items: center;
+    transition: color 0.15s;
+  }
+  .warning-close:hover { color: var(--text-1); }
+
+  /* ═══ BREADCRUMB ═══ */
+  .breadcrumb {
+    width: 100%; margin: 0 auto; padding: 12px 24px 6px;
+    font-size: 12px; color: var(--text-3); display: flex; align-items: center; gap: 6px;
+  }
+  .breadcrumb a { color: var(--text-2); transition: color 0.15s; }
+  .breadcrumb a:hover { color: var(--green); }
+  .breadcrumb svg { opacity: 0.6; flex-shrink: 0; }
+  .breadcrumb span.curr { color: var(--text-1); font-weight: 500; }
+
+  /* ═══ LAYOUT ═══ */
+  .page { width: 100%; margin: 0 auto; padding: 0 24px 60px; }
+
+  /* ═══ COIN HEADER (compact, single-row identity + inline stats) ═══ */
+  .coin-header {
+    background: transparent; border: none; border-radius: 0;
+    padding: 10px 0 14px; margin-bottom: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .coin-header-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .coin-logo {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, #3861FB, #6E8FFF);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0;
+    overflow: hidden; border: 1px solid var(--border);
+  }
+  .coin-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .coin-logo.has-img { background: none; }
+  .coin-rank-badge {
+    background: var(--bg-chip); color: var(--text-2); border: 1px solid var(--border);
+    padding: 3px 8px; border-radius: 5px; font-size: 11px; font-weight: 600;
+    white-space: nowrap;
+  }
+  .coin-name {
+    font-size: 22px; font-weight: 700; color: var(--text-1);
+    line-height: 1.1; margin: 0 4px 0 2px;
+  }
+  .coin-ticker {
+    font-size: 12px; font-weight: 600; color: var(--text-3); text-transform: uppercase;
+    background: var(--bg-chip); padding: 3px 7px; border-radius: 4px;
+  }
+  .coin-chain-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--bg-chip); padding: 3px 8px; border-radius: 100px;
+    font-size: 11px; font-weight: 500; color: var(--text-2);
+    white-space: nowrap;
+  }
+  .coin-chain-pill .chain-icon {
+    width: 14px; height: 14px; border-radius: 50%;
+    overflow: hidden; display: inline-flex;
+    align-items: center; justify-content: center;
+    background: transparent;
+  }
+  .coin-chain-pill .chain-icon img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .coin-tag {
+    font-size: 11px; color: var(--text-2); background: var(--bg-chip);
+    padding: 3px 8px; border-radius: 4px; font-weight: 500;
+    white-space: nowrap;
+  }
+  .coin-contract {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    padding: 3px 8px; border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--text-2);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .coin-contract button {
+    background: none; border: none; color: var(--text-3); cursor: pointer;
+    padding: 0; display: flex; align-items: center; transition: color 0.15s;
+  }
+  .coin-contract button:hover { color: var(--green); }
+
+  .coin-header-actions {
+    display: inline-flex; gap: 6px; align-items: center;
+    margin-left: auto; flex-shrink: 0;
+  }
+  .header-action-btn {
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 8px 12px; border-radius: var(--r); cursor: pointer;
+    font-size: 12px; font-weight: 600; color: var(--text-2);
+    display: flex; align-items: center; gap: 5px;
+    font-family: inherit;
+    transition: box-shadow 0.08s ease, transform 0.08s ease, color 0.12s, border-color 0.12s;
+    box-shadow: var(--skeu-light);
+    margin-bottom: 2px;
+  }
+  .header-action-btn:hover { border-color: var(--green); color: var(--green); }
+  .header-action-btn:active {
+    transform: translateY(2px); box-shadow: var(--skeu-light-active);
+  }
+  .header-action-btn svg { width: 13px; height: 13px; }
+
+  .coin-header-stats {
+    display: flex; gap: 0;
+    margin-top: 12px; flex-wrap: wrap; align-items: center;
+  }
+  .coin-stat {
+    background: transparent;
+    padding: 2px 18px 2px 0;
+    margin-right: 18px;
+    border-right: 1px solid var(--border);
+    display: inline-flex; align-items: baseline; gap: 6px;
+    min-width: 0;
+  }
+  .coin-stat:last-of-type { border-right: none; }
+  .coin-stat-label {
+    font-size: 11px; color: var(--text-3); text-transform: uppercase;
+    letter-spacing: 0.4px; font-weight: 600;
+    white-space: nowrap;
+  }
+  .coin-stat-val {
+    font-size: 14px; font-weight: 700; color: var(--text-1);
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+  }
+  .coin-stat-sub {
+    font-size: 11px; color: var(--text-3); white-space: nowrap;
+  }
+  .coin-stat-sub #statFdv { color: var(--text-2); }
+  .coin-stat-meta {
+    margin-left: auto; font-size: 11px; color: var(--text-3);
+    white-space: nowrap; padding-left: 12px;
+  }
+
+  /* ═══ GRID LAYOUT — 3 cols: left-info | center | sidebar ═══ */
+  .grid-main {
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr) 380px;
+    grid-template-areas: "left-info center sidebar";
+    column-gap: 24px;
+    row-gap: 0;
+    align-items: start;
+    margin-top: 8px;
+  }
+  .grid-main > .left-info-col { grid-area: left-info; min-width: 0; }
+  .grid-main > .left-col      { grid-area: center; min-width: 0; }
+  .grid-main > .sidebar       { grid-area: sidebar; }
+
+  /* ═══ LEFT INFO COLUMN — identity, contract, description, links ═══ */
+  .left-info-col {
+    display: flex; flex-direction: column; gap: 20px;
+    padding: 24px 0;
+  }
+  .lic-identity {
+    display: flex; align-items: center; gap: 12px; flex-wrap: nowrap;
+  }
+  .lic-identity .coin-logo {
+    width: 44px; height: 44px; flex-shrink: 0;
+  }
+  .lic-name-block { flex: 1; min-width: 0; }
+  .lic-name-row {
+    display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  }
+  .lic-name {
+    font-size: 19px; font-weight: 700; color: var(--text-1); line-height: 1.2;
+  }
+  .lic-ticker {
+    font-size: 12px; color: var(--text-3); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  /* CMC-style compact meta row under name: contract + age + chain icon */
+  .lic-meta-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-top: 4px; font-size: 12px; color: var(--text-3);
+  }
+  .lic-contract-inline {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: 'JetBrains Mono', monospace; color: var(--text-2);
+    font-weight: 500;
+  }
+  .lic-contract-inline button {
+    background: transparent; border: none; padding: 0;
+    color: var(--text-3); cursor: pointer; display: inline-flex; align-items: center;
+  }
+  .lic-contract-inline button:hover { color: var(--blue); }
+  .lic-age {
+    display: inline-flex; align-items: center;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    padding: 1px 6px; border-radius: 4px;
+    font-size: 11px; font-weight: 600; color: var(--text-2);
+  }
+  .lic-chain-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%; overflow: hidden;
+    flex-shrink: 0;
+  }
+  .lic-chain-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lic-pills-row {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+  .lic-rank-badge {
+    background: linear-gradient(135deg, #3861FB, #6E8FFF);
+    color: #fff; font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 6px;
+    letter-spacing: 0.3px;
+  }
+  .lic-contract {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
+  }
+  .lic-contract-label {
+    font-size: 11px; color: var(--text-3); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.4px;
+    flex-shrink: 0;
+  }
+  .lic-contract-val {
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--blue);
+    font-weight: 600; min-width: 0; flex: 1;
+  }
+  .lic-contract-val span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lic-contract-val button {
+    background: transparent; border: none; cursor: pointer;
+    color: var(--text-3); padding: 0; display: flex; align-items: center;
+    flex-shrink: 0;
+  }
+  .lic-contract-val button:hover { color: var(--green); }
+  .lic-actions {
+    display: flex; flex-direction: row; gap: 6px;
+  }
+  .lic-actions .header-action-btn {
+    flex: 1 1 0; min-width: 0;
+    justify-content: center;
+    padding: 9px 8px; font-size: 12px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lic-actions .header-action-btn svg { flex-shrink: 0; }
+  /* Icon-only variant — stretches to fill 50/50 with icon centered */
+  .lic-actions .header-action-btn--icon {
+    flex: 1 1 0; padding: 10px 0;
+  }
+  .lic-actions .header-action-btn--icon svg { width: 16px; height: 16px; }
+
+  /* ═══ Watchlist star button — sits at far right of identity row, CMC-style ═══ */
+  .lic-watch-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-2); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+    padding: 0;
+  }
+  .lic-watch-btn:hover {
+    color: var(--yellow);
+    border-color: var(--yellow);
+    background: rgba(240,185,11,0.08);
+  }
+  .lic-watch-btn svg { width: 16px; height: 16px; }
+  /* When actively watching, the SVG already gets fill="#F59E0B" via toggleStar JS */
+
+  /* ═══ BIG PRICE BLOCK — prominent CMC-style price + change ═══ */
+  .lic-price-block {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 4px 0;
+  }
+  .lic-price-currency {
+    font-size: 11px; color: var(--text-3);
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .lic-price-main {
+    font-size: 32px; font-weight: 700; color: var(--text-1);
+    line-height: 1.1; letter-spacing: -0.5px;
+    font-family: 'Inter', sans-serif;
+    word-break: break-all;
+  }
+  .lic-price-change {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 700; margin-top: 4px;
+  }
+  .lic-price-change .lic-change-arrow,
+  .lic-price-change .lic-change-val { color: var(--up); }
+  .lic-price-change.down .lic-change-arrow,
+  .lic-price-change.down .lic-change-val { color: var(--down); }
+  .lic-price-change .lic-change-period { color: var(--text-3); font-weight: 500; }
+
+  /* ═══ STAT GRID — 2-col stacked stat cards ═══ */
+  .lic-stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .lic-stat-card {
+     border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+    min-width: 0;
+  }
+  .lic-stat-card.lic-stat-full { grid-column: 1 / -1; }
+  .lic-stat-label {
+    font-size: 11px; color: var(--text-3);
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .lic-stat-val {
+    font-size: 15px; font-weight: 700; color: var(--text-1);
+    font-family: 'JetBrains Mono', monospace; letter-spacing: -0.2px;
+    word-break: break-all;
+  }
+  .lic-stat-full .lic-stat-val { font-size: 17px; }
+
+  /* ═══ 24h RANGE BAR ═══ */
+  .lic-range-block {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .lic-range-header { display: flex; align-items: center; justify-content: space-between; }
+  .lic-range-title {
+    font-size: 11px; color: var(--text-3);
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .lic-range-track {
+    position: relative; height: 4px; background: var(--bg-soft);
+    border-radius: 2px; overflow: visible;
+  }
+  .lic-range-fill {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: linear-gradient(90deg, var(--down) 0%, var(--up) 100%);
+    border-radius: 2px;
+    width: 50%;
+  }
+  .lic-range-marker {
+    position: absolute; top: 50%;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--text-1); border: 2px solid var(--bg-page);
+    transform: translate(-50%, -50%);
+    left: 50%;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  .lic-range-labels {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 11px; color: var(--text-3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .lic-range-labels span { display: flex; flex-direction: column; gap: 2px; }
+  .lic-range-labels span.r { align-items: flex-end; }
+  .lic-range-labels em {
+    font-style: normal; font-size: 10px; color: var(--text-3);
+    text-transform: uppercase; letter-spacing: 0.4px; font-family: 'Inter', sans-serif;
+  }
+  .lic-range-labels b { color: var(--text-1); font-weight: 600; font-size: 12px; }
+  /* Screen-reader-only label kept in DOM for JS hooks (scanLinkName) + a11y */
+  .ha-label-sr {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .lic-section { display: flex; flex-direction: column; gap: 10px; }
+  .lic-section-title {
+    font-size: 13px; font-weight: 700; color: var(--text-1);
+    text-transform: uppercase; letter-spacing: 0.4px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .lic-section .about-text { font-size: 13px; line-height: 1.65; max-width: none; }
+  .lic-section .links-row {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+
+  /* ═══ CENTER STATS STRIP — 4 stats above chart ═══ */
+  .center-stats-strip {
+    display: flex; align-items: stretch;
+     border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 0; margin: 24px 0 16px;
+  }
+  .center-stats-strip .coin-stat {
+    flex: 1; padding: 0 24px; margin: 0;
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+    background: transparent;
+  }
+  .center-stats-strip .coin-stat:last-child { border-right: none; }
+  .center-stats-strip .coin-stat-val { font-size: 18px; }
+  .center-stats-strip .coin-stat-label {
+    font-size: 11px; color: var(--text-3);
+  }
+  .center-stats-strip .coin-stat-sub { font-size: 11px; }
+
+  /* ═══ CARDS (flat sections, no card box) ═══ */
+  .card {
+    background: transparent; border: none; border-radius: 0; box-shadow: none;
+    padding: 28px 0; margin-bottom: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ═══ COMBINED Token Details block: Key Info on top, Tokenomics below ═══ */
+  .token-details-card { padding-bottom: 32px; }
+  .token-details-grid {
+    display: flex; flex-direction: column; gap: 28px;
+    margin-top: 6px;
+  }
+  .td-subtitle {
+    font-size: 11px; font-weight: 700; color: var(--text-3);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+
+  /* Override base .info-grid quirks (border-top + border-bottom on items) */
+  .token-details-card .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 0;
+    border-top: none;
+    background: var(--bg-page);
+    border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden;
+  }
+  .token-details-card .info-grid .info-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  /* No right border for last column of each row */
+  .token-details-card .info-grid .info-item:nth-child(3n) { border-right: none; }
+  /* No bottom border for last row */
+  .token-details-card .info-grid .info-item:nth-last-child(-n+3) { border-bottom: none; }
+  .token-details-card .info-item-val { font-size: 15px; }
+
+  /* Tokenomics row: donut + legend horizontal, fills full width */
+  .token-details-tokenomics .tokenomics-chart {
+    margin-top: 0; gap: 36px; align-items: center; flex-wrap: nowrap;
+  }
+  .token-details-tokenomics .donut-wrap svg { width: 150px; height: 150px; }
+  .token-details-tokenomics .donut-legend {
+    flex: 1 1 auto; min-width: 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px;
+  }
+
+  @media (max-width: 900px) {
+    .token-details-card .info-grid { grid-template-columns: 1fr 1fr; }
+    .token-details-card .info-grid .info-item:nth-child(3n) { border-right: 1px solid var(--border); }
+    .token-details-card .info-grid .info-item:nth-child(2n) { border-right: none; }
+    .token-details-card .info-grid .info-item:nth-last-child(-n+3) { border-bottom: 1px solid var(--border); }
+    .token-details-card .info-grid .info-item:nth-last-child(-n+2) { border-bottom: none; }
+    .token-details-tokenomics .tokenomics-chart { flex-wrap: wrap; gap: 20px; }
+    .token-details-tokenomics .donut-legend { grid-template-columns: 1fr; }
+  }
+
+  /* ═══ Recent Votes inside vote-card (moved from main content area) ═══ */
+  .vote-activity { margin-top: 14px; }
+  .vote-activity-title {
+    font-size: 12px; font-weight: 700; color: var(--text-3);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .vote-activity .activity-list {
+    max-height: 260px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 0;
+    padding-right: 4px;
+  }
+  .vote-activity .activity-list::-webkit-scrollbar { width: 4px; }
+  .vote-activity .activity-list::-webkit-scrollbar-thumb {
+    background: var(--border); border-radius: 2px;
+  }
+  .vote-activity .activity-item {
+    padding: 8px 0; gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .vote-activity .activity-item:first-child { padding-top: 0; }
+  .vote-activity .activity-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .vote-activity .activity-icon {
+    width: 26px; height: 26px;
+  }
+  .vote-activity .activity-icon svg { width: 12px; height: 12px; }
+  .vote-activity .activity-addr { font-size: 11px; gap: 4px; }
+  .vote-activity .activity-detail { font-size: 10px; }
+  .vote-activity .holder-pill { font-size: 9px; padding: 1px 4px; }
+  .vote-activity .activity-amount { font-size: 11px; }
+  .left-col > .card:last-of-type { border-bottom: none; }
+  .card-title {
+    font-size: 17px; font-weight: 700; color: var(--text-1);
+    margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+  }
+  .card-title svg { color: var(--green); }
+
+  /* ═══ CHART CARD ═══ */
+  .chart-card {
+    padding: 0; overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-page);
+  }
+  .chart-tabs {
+    display: flex; align-items: center; gap: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px; overflow-x: auto; scrollbar-width: none;
+    background: var(--bg-page);
+  }
+  .chart-tabs::-webkit-scrollbar { display: none; }
+  .chart-tab {
+    background: transparent; border: none; font-family: inherit;
+    color: var(--text-2); font-size: 14px; font-weight: 600;
+    padding: 16px 14px; cursor: pointer; transition: color 0.15s;
+    position: relative; white-space: nowrap; display: flex; align-items: center; gap: 5px;
+  }
+  .chart-tab:hover { color: var(--text-1); }
+  .chart-tab.active { color: var(--green); }
+  .chart-tab.active::after {
+    content: ''; position: absolute; bottom: -1px; left: 14px; right: 14px;
+    height: 2px; background: var(--green); border-radius: 1px 1px 0 0;
+  }
+  .chart-tab .ext-icon { width: 11px; height: 11px; opacity: 0.6; }
+
+  .chart-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px 12px; gap: 12px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+  .chart-toolbar-left { display: flex; gap: 8px; align-items: center; }
+  .chart-dropdown {
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: var(--r); cursor: pointer;
+    font-size: 13px; font-weight: 600; color: var(--text-1);
+    font-family: inherit; display: flex; align-items: center; gap: 6px;
+    transition: box-shadow 0.08s ease, transform 0.08s ease, background 0.12s;
+    box-shadow: var(--skeu-light);
+    margin-bottom: 2px;
+  }
+  .chart-dropdown:hover { background: var(--bg-soft); }
+  .chart-dropdown:active { transform: translateY(2px); box-shadow: var(--skeu-light-active); }
+  .chart-dropdown svg { color: var(--text-3); }
+
+  .chart-ranges {
+    display: flex; gap: 0; align-items: center;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 2px;
+  }
+  .chart-range {
+    background: transparent; border: none; font-family: inherit;
+    color: var(--text-2); font-size: 12px; font-weight: 600;
+    padding: 6px 12px; cursor: pointer; transition: all 0.15s;
+    border-radius: 4px; min-width: 36px;
+  }
+  .chart-range:hover { color: var(--text-1); }
+  .chart-range.active {
+    background: var(--bg-card); color: var(--text-1);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+
+  .chart-container {
+    position: relative; height: 680px; padding: 0;
+    background: var(--bg-page);
+    overflow: hidden;
+  }
+  /* Iframe extends 72px BELOW container; container clips overflow → DexScreener bottom toolbar/brand cropped, chart canvas claims more visible area */
+  .chart-iframe-container {
+    position: absolute; top: 0; left: 0; right: 0; bottom: -72px;
+  }
+  /* Belt-and-braces: mask any residual bottom seam */
+  .chart-brand-cover {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 4px; background: var(--bg-page); z-index: 2;
+    pointer-events: none;
+  }
+  .chart-brand-cover-tl { display: none; }
+  .chart-iframe-container iframe {
+    width: 100%; height: 100%; border: 0; display: block;
+    background: var(--bg-page);
+  }
+  .chart-placeholder {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 14px; color: var(--text-2); font-size: 13px;
+    background: var(--bg-page);
+    pointer-events: none; z-index: 3;
+    transition: opacity 0.35s ease;
+  }
+  .chart-placeholder.hide { opacity: 0; pointer-events: none; }
+  .chart-placeholder.hide .chart-skeleton { display: none; }
+
+  /* Minimal candle skeleton: monochrome subtle bars, no color pulse */
+  .chart-skeleton {
+    position: absolute; inset: 0; display: flex; align-items: flex-end;
+    justify-content: space-between; padding: 100px 48px 80px; gap: 3px;
+    z-index: -1; opacity: 0.12;
+  }
+  .chart-skeleton .skel-bar {
+    flex: 1; background: var(--text-2);
+    border-radius: 1px;
+    animation: skel-pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes skel-pulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.85; }
+  }
+
+  /* Minimal loader spinner */
+  .chart-loader {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--border); border-top-color: var(--text-2);
+    animation: spin 0.85s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .chart-placeholder svg {
+    color: var(--text-4); animation: chart-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes chart-pulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+
+  /* Voting Progress (now embedded inside vote-card) */
+  .vote-hero { text-align: center; padding: 6px 0 8px; }
+  .vote-big-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 36px; font-weight: 700; color: var(--text-1);
+    letter-spacing: -1px; line-height: 1.1;
+  }
+  .vote-big-label {
+    font-size: 12px; color: var(--text-3); margin-top: 4px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .vote-card-divider {
+    height: 1px; background: var(--border); margin: 18px -4px 18px;
+  }
+  .vote-bar-wrap { margin: 18px 0 6px; }
+  .vote-bar {
+    height: 7px; background: var(--bg-soft); border: none;
+    border-radius: 100px; overflow: hidden; position: relative;
+    margin-bottom: 8px;
+  }
+  .vote-bar-fill {
+    height: 100%; border-radius: 100px; width: 0;
+    background: linear-gradient(90deg, #6E8FFF 0%, #3861FB 50%, #1B40E5 100%);
+    transition: width 1.5s cubic-bezier(0.22,1,0.36,1);
+  }
+  .vote-bar-labels {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; gap: 8px;
+  }
+  .vote-bar-labels .side {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; color: var(--text-1);
+  }
+  .vote-bar-labels .title { color: var(--text-3); font-weight: 500; }
+
+  .vote-stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; margin-top: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .vote-stat {
+    background: transparent; border-radius: 0;
+    padding: 0 8px; text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .vote-stat:last-child { border-right: none; }
+  .vote-stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px; font-weight: 700; color: var(--text-1);
+  }
+  .vote-stat-val.green { color: var(--green); }
+  .vote-stat-label {
+    font-size: 10px; color: var(--text-3); margin-top: 2px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  /* About */
+  .about-text {
+    font-size: 14px; color: var(--text-2); line-height: 1.75;
+    max-width: 920px;
+  }
+  .about-text p { margin-bottom: 14px; }
+  .about-text strong { color: var(--text-1); font-weight: 600; }
+  .about-text:last-child p:last-child { margin-bottom: 0; }
+  .about-text code {
+    background: var(--bg-soft); padding: 2px 6px; border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0;
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .info-item {
+    background: transparent; padding: 16px 24px 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-item-label {
+    font-size: 11px; color: var(--text-3); text-transform: uppercase;
+    letter-spacing: 0.6px; margin-bottom: 6px; font-weight: 600;
+  }
+  .info-item-val {
+    font-size: 16px; font-weight: 700; color: var(--text-1); word-break: break-word;
+    font-family: 'JetBrains Mono', monospace; letter-spacing: -0.3px;
+  }
+  .info-item-val a { color: var(--green); }
+  .info-item-val a:hover { text-decoration: underline; }
+  .info-item-val .badge-verified {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--green); font-size: 12px;
+  }
+
+  /* Links */
+  .links-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .link-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 100px;
+    font-size: 12px; font-weight: 500; color: var(--text-1);
+    transition: all 0.15s;
+  }
+  .link-chip:hover { border-color: var(--green); color: var(--green); background: var(--green-bg); }
+  .link-chip svg { color: var(--text-3); flex-shrink: 0; }
+  .link-chip:hover svg { color: var(--green); }
+
+  /* Markets table */
+  .table-wrap { overflow-x: auto; margin: -8px -20px -8px; padding: 8px 20px; }
+  .markets-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .markets-table th {
+    text-align: left; padding: 10px 12px; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-3);
+    font-weight: 600; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  .markets-table th.r { text-align: right; }
+  .markets-table td {
+    padding: 12px; border-bottom: 1px solid var(--border);
+    vertical-align: middle; color: var(--text-1);
+  }
+  .markets-table td.r { text-align: right; font-family: 'JetBrains Mono', monospace; }
+  .markets-table tr:last-child td { border-bottom: none; }
+  .market-rank { color: var(--text-3); font-weight: 600; width: 28px; }
+  .market-exchange {
+    display: flex; align-items: center; gap: 8px; font-weight: 600;
+  }
+  .market-exchange-logo {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    display: flex; align-items: center;
+    justify-content: center; font-size: 10px; font-weight: 700; color: var(--text-1);
+  }
+  .pair-cell {
+    display: flex; align-items: center; gap: 6px; color: var(--text-2); font-weight: 500;
+  }
+  .pair-cell .arrow { color: var(--text-4); }
+
+  /* Tokenomics */
+  .tokenomics-chart { display: flex; align-items: center; gap: 28px; margin-top: 12px; flex-wrap: wrap; }
+  .donut-wrap { position: relative; flex-shrink: 0; }
+  .donut-center {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .donut-center-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px; font-weight: 700; color: var(--text-1);
+  }
+  .donut-center-label { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+  .donut-legend {
+    display: flex; flex-direction: column; gap: 10px;
+    flex: 1 1 220px; min-width: 0;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-1);
+    padding: 6px 0; border-bottom: 1px solid var(--border);
+  }
+  .legend-item:last-child { border-bottom: none; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .legend-pct {
+    margin-left: auto; font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 13px; color: var(--text-1);
+  }
+
+  /* Activity */
+  .activity-list { display: flex; flex-direction: column; }
+  .activity-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .activity-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .activity-item:first-child { padding-top: 0; }
+  .activity-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    background: var(--green-bg); color: var(--green);
+  }
+  .activity-info { flex: 1; min-width: 0; }
+  .activity-addr {
+    font-size: 13px; font-weight: 600; color: var(--text-1);
+    font-family: 'JetBrains Mono', monospace;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .activity-detail { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+  .holder-pill {
+    background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border);
+    padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700;
+    font-family: 'Inter', sans-serif;
+  }
+  .activity-amount {
+    font-size: 14px; font-weight: 700; color: var(--green);
+    flex-shrink: 0; font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ═══ RIGHT SIDEBAR ═══ */
+  .sidebar { position: sticky; top: 16px; align-self: start; }
+  .vote-card {
+    background: transparent;
+    border: none;
+    border-left: 1px solid var(--border);
+    border-radius: 0;
+    padding: 22px; margin-bottom: 16px;
+    box-shadow: none;
+  }
+  .vote-card-title {
+    font-size: 17px; font-weight: 700; color: var(--text-1);
+    margin-bottom: 16px; text-align: center;
+  }
+
+  .countdown-row {
+    display: flex; justify-content: center; gap: 6px; margin-bottom: 20px;
+  }
+  .cd-unit {
+    background: transparent; border: none;
+    border-radius: 0; padding: 4px 0; text-align: center; min-width: 56px;
+  }
+  .cd-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px; font-weight: 700; color: var(--green);
+    font-variant-numeric: tabular-nums; line-height: 1;
+  }
+  .cd-label {
+    font-size: 10px; color: var(--text-3); text-transform: uppercase;
+    letter-spacing: 0.5px; margin-top: 5px;
+  }
+  .cd-sep {
+    font-size: 22px; font-weight: 700; color: var(--text-4);
+    align-self: flex-start; padding-top: 10px;
+  }
+
+  .eligibility { margin-bottom: 18px; }
+  .eligibility-title {
+    font-size: 12px; font-weight: 600; color: var(--text-2);
+    margin-bottom: 10px; text-align: center;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .eligibility-cards { display: flex; gap: 10px; }
+  .elig-card {
+    flex: 1; background: transparent; border: none;
+    border-radius: 0; padding: 8px 6px; text-align: center;
+    position: relative;
+  }
+  .elig-icon {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--green-bg); border: 1px solid var(--green-border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 8px;
+  }
+  .elig-icon svg { color: var(--green); }
+  .elig-label { font-size: 11px; color: var(--text-3); line-height: 1.4; margin-bottom: 4px; }
+  .elig-value { font-size: 13px; font-weight: 700; color: var(--text-1); }
+  .elig-or {
+    position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
+    background: var(--bg-card); color: var(--text-3); font-size: 10px; font-weight: 700;
+    padding: 3px 6px; border-radius: 4px; z-index: 2;
+    border: 1px solid var(--border);
+  }
+
+  .btn-vote-main {
+    width: 100%; padding: 14px; border: none; border-radius: var(--r-lg);
+    background: var(--blue); color: #fff;
+    font-size: 15px; font-weight: 600; font-family: inherit;
+    cursor: pointer; position: relative;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background 0.15s, opacity 0.15s;
+  }
+  .btn-vote-main:hover { opacity: 0.9; }
+  .btn-vote-main:active { opacity: 0.85; }
+  .btn-vote-main.voted {
+    background: rgba(56,97,251,0.12); border: 1px solid var(--blue); color: var(--blue);
+    cursor: default;
+  }
+  .btn-vote-main.voted:hover { opacity: 1; }
+
+  .vote-note {
+    text-align: center; font-size: 11px; color: var(--text-3);
+    margin-top: 12px; line-height: 1.5;
+  }
+  .vote-note svg { vertical-align: middle; margin-right: 4px; color: var(--green); }
+
+  .rules-mini {
+    margin-top: 18px; border-top: 1px solid var(--border); padding-top: 16px;
+  }
+  .rule-mini-item {
+    display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px;
+  }
+  .rule-mini-item:last-child { margin-bottom: 0; }
+  .rule-mini-icon {
+    width: 26px; height: 26px; border-radius: 6px; background: var(--green-bg);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .rule-mini-icon svg { width: 14px; height: 14px; color: var(--green); }
+  .rule-mini-text { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+  .rule-mini-text strong { color: var(--text-1); font-weight: 600; }
+
+  /* Share */
+  .share-card {
+    background: transparent; border: none; border-radius: 0;
+    padding: 20px 0 0; box-shadow: none;
+  }
+  .share-label {
+    font-size: 13px; color: var(--text-2); margin-bottom: 12px;
+    font-weight: 600; display: flex; align-items: center; gap: 6px;
+  }
+  .share-btns { display: flex; gap: 8px; }
+  .share-btn {
+    flex: 1; padding: 10px; border-radius: var(--r);
+    background: var(--bg-card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--text-2);
+    cursor: pointer;
+    transition: box-shadow 0.08s ease, transform 0.08s ease, color 0.12s, background 0.12s, border-color 0.12s;
+    box-shadow: var(--skeu-light);
+    margin-bottom: 2px;
+  }
+  .share-btn:hover {
+    border-color: var(--green); color: var(--green); background: var(--green-bg);
+  }
+  .share-btn:active { transform: translateY(2px); box-shadow: var(--skeu-light-active); }
+
+  /* ═══ MODAL ═══ */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(13,20,33,0.5);
+    backdrop-filter: blur(6px); display: flex; align-items: center;
+    justify-content: center; z-index: 1000;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--r-xl); padding: 32px; width: 440px; max-width: 92vw;
+    transform: scale(0.95); transition: transform 0.25s; text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .modal-overlay.show .modal { transform: scale(1); }
+  .modal-check {
+    width: 72px; height: 72px; border-radius: 50%; background: var(--green-bg);
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+  }
+  .modal h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; color: var(--text-1); }
+  .modal p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+  .modal-detail {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 16px;
+    margin: 20px 0; display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-detail-left { text-align: left; }
+  .modal-detail-label {
+    font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .modal-detail-val { font-size: 16px; font-weight: 700; margin-top: 2px; color: var(--text-1); }
+  .modal-detail-val.green { color: var(--green); }
+  .modal-btns { display: flex; gap: 10px; margin-top: 24px; }
+  .btn-modal {
+    flex: 1; padding: 13px; border-radius: var(--r-lg);
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    font-family: inherit;
+    transition: box-shadow 0.08s ease, transform 0.08s ease, background 0.12s;
+  }
+  .btn-cancel {
+    background: var(--bg-card); color: var(--text-1); border: 1px solid var(--border);
+    box-shadow: var(--skeu-light);
+    margin-bottom: 2px;
+  }
+  .btn-cancel:hover { background: var(--bg-hover); }
+  .btn-cancel:active { transform: translateY(2px); box-shadow: var(--skeu-light-active); }
+  .btn-confirm {
+    background: var(--green); color: #fff; border: none;
+    box-shadow: 0 3px 0 0 var(--green-d);
+    margin-bottom: 3px;
+  }
+  .btn-confirm:hover { background: var(--green-h); }
+  .btn-confirm:active { transform: translateY(3px); box-shadow: 0 0 0 0 var(--green-d); }
+
+  /* ═══ TOAST ═══ */
+  .toast {
+    position: fixed; bottom: 40px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--bg-card); border: 1px solid var(--green);
+    border-radius: var(--r-lg); padding: 14px 24px;
+    display: flex; align-items: center; gap: 10px;
+    z-index: 1100; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+    box-shadow: 0 12px 40px rgba(0,168,107,0.2);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast svg { color: var(--green); flex-shrink: 0; }
+  .toast span { font-size: 14px; font-weight: 500; color: var(--text-1); }
+
+  /* ═══ RESPONSIVE ═══ */
+  @media (max-width: 960px) {
+    .nav-main { display: none; }
+    .search-pill { width: 180px; }
+    .coin-header-actions { margin-left: 0; }
+    .coin-stat-meta { margin-left: 0; padding-left: 0; width: 100%; }
+  }
+  @media (max-width: 1180px) {
+    .grid-main {
+      grid-template-columns: 340px minmax(0, 1fr) 340px;
+      column-gap: 18px;
+    }
+  }
+  @media (max-width: 1000px) {
+    .grid-main {
+      grid-template-columns: minmax(0, 1fr) 320px;
+      grid-template-areas:
+        "left-info sidebar"
+        "center    sidebar";
+    }
+    .left-info-col { padding-top: 8px; }
+  }
+  @media (max-width: 860px) {
+    .grid-main { display: flex; flex-direction: column; gap: 18px; align-items: stretch; }
+    .left-info-col, .left-col, .sidebar { display: contents; }
+    /* Mobile order: Identity → BigPrice → Pills → Chart → Vote → StatGrid → Range → TokenDetails → Markets → About → Links → Share */
+    .left-info-col > .lic-identity   { order: 0; }
+    .left-info-col > .lic-price-block { order: 1; }
+    .left-info-col > .lic-pills-row  { order: 2; }
+    .left-col > .chart-card          { order: 3; }
+    .vote-card { order: 4; position: static; margin-top: 0; }
+    .left-info-col > .lic-stat-grid  { order: 5; }
+    .left-info-col > .lic-range-block { order: 6; }
+    .left-col > .token-details-card  { order: 7; }
+    .left-col > #section-markets     { order: 8; }
+    .left-info-col > .lic-section-about { order: 9; }
+    .left-info-col > .lic-section-links { order: 10; }
+    .share-card { order: 11; }
+    /* Strip the border-bottom dividers that look weird floating between gap-separated cards */
+    .left-col > .card { border-bottom: none; padding: 0; }
+    .chart-card { padding: 0; }
+    /* Inside lic-section give the title more breathing room from content below */
+    .lic-section { gap: 14px; }
+
+    /* Action buttons in a single row instead of vertical stack */
+    .lic-actions { flex-direction: row; gap: 6px; }
+    .lic-actions .header-action-btn {
+      flex: 1 1 0; min-width: 0; padding: 9px 8px;
+      font-size: 12px; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .lic-actions .header-action-btn svg { flex-shrink: 0; }
+    .chart-container { height: 460px; }
+    .center-stats-strip { flex-direction: column; padding: 0; }
+    .center-stats-strip .coin-stat {
+      border-right: none; border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+    }
+    .center-stats-strip .coin-stat:last-child { border-bottom: none; }
+    /* Stack stats vertically without dangling vertical separators */
+    .coin-header-stats { flex-direction: column; align-items: stretch; gap: 0; }
+    .coin-stat {
+      width: 100%; border-right: none; border-bottom: 1px solid var(--border);
+      padding: 8px 0; margin-right: 0;
+      justify-content: flex-start;
+    }
+    .coin-stat:last-of-type { border-bottom: none; }
+    .coin-stat-meta {
+      margin-left: 0; padding-left: 0; padding-top: 8px;
+      width: 100%; border-top: 1px solid var(--border);
+    }
+    /* Coin header actions wrap below identity on mobile */
+    .coin-header-actions { margin-left: 0; width: 100%; }
+    .coin-header-actions .header-action-btn { flex: 1; justify-content: center; }
+    .info-grid { grid-template-columns: 1fr 1fr; }
+    .vote-big-num { font-size: 36px; }
+    .tokenomics-chart { flex-direction: column; gap: 18px; }
+    .coin-name { font-size: 20px; }
+    .search-pill { display: none; }
+    .header-link { display: none; }
+    .header-right { gap: 4px; }
+    .ticker-actions .btn-login,
+    .ticker-actions .btn-icon { display: none; }
+    .ticker-metrics { gap: 14px; }
+  }
+  @media (max-width: 500px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .coin-header-stats { grid-template-columns: 1fr; }
+    .coin-header { padding: 18px; }
+    .card { padding: 16px; }
+  }
+
+  /* ═══ ANIMATIONS ═══ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .anim { opacity: 0; animation: fadeUp 0.5s forwards; }
+  .anim-d1 { animation-delay: 0.04s; }
+  .anim-d2 { animation-delay: 0.08s; }
+  .anim-d3 { animation-delay: 0.12s; }
+  .anim-d4 { animation-delay: 0.16s; }
+  .anim-d5 { animation-delay: 0.20s; }
+  .anim-d6 { animation-delay: 0.24s; }
+
+  /* ═══ FOOTER ═══ */
+  .footer {
+    background: var(--bg-page);
+    border-top: 1px solid var(--border);
+    padding: 48px 24px 24px;
+    margin-top: 60px;
+  }
+  .footer-inner { width: 100%; margin: 0 auto; }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--border);
+    margin-bottom: 32px; flex-wrap: wrap;
+  }
+  .footer-brand { flex: 0 0 280px; }
+  .footer-brand-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .footer-brand-row .logo-img { width: 24px; height: 24px; }
+  .footer-brand-row .logo-text { font-size: 16px; }
+  .footer-brand-desc { font-size: 13px; color: var(--text-3); line-height: 1.6; margin-bottom: 16px; }
+  .footer-socials { display: flex; gap: 8px; flex-wrap: wrap; }
+  .footer-social {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-2); transition: all 0.15s;
+  }
+  .footer-social:hover { color: var(--green); border-color: var(--green); background: var(--green-bg); }
+
+  .footer-columns {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 24px; flex: 1;
+  }
+  .footer-col-title {
+    font-size: 13px; font-weight: 700; color: var(--text-1);
+    margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .footer-col-links { display: flex; flex-direction: column; gap: 10px; }
+  .footer-col-links a {
+    font-size: 13px; color: var(--text-2); transition: color 0.15s; line-height: 1.4;
+  }
+  .footer-col-links a:hover { color: var(--green); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 24px; gap: 16px; flex-wrap: wrap;
+  }
+  .footer-copy { font-size: 12px; color: var(--text-3); }
+  .footer-legal { display: flex; gap: 18px; flex-wrap: wrap; }
+  .footer-legal a {
+    font-size: 12px; color: var(--text-3); transition: color 0.15s;
+  }
+  .footer-legal a:hover { color: var(--text-1); }
+
+  @media (max-width: 960px) {
+    .footer-top { flex-direction: column; }
+    .footer-brand { flex: 1; max-width: 100%; }
+    .footer-columns { grid-template-columns: repeat(3, 1fr); width: 100%; }
+  }
+  @media (max-width: 600px) {
+    .footer { padding: 32px 16px 16px; }
+    .footer-columns { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     ═══ MOBILE POLISH — consolidated audit fixes (order: large → small)
+     ═══════════════════════════════════════════════════════════════════ */
+
+  /* Footer logo: new wide SVG needs constraint so it doesn't push container */
+  .footer-brand-row .cmc-logo-img { max-width: 100%; height: auto; }
+
+  /* === 768px: header tightening before mobile stack === */
+  @media (max-width: 768px) {
+    .header-link { display: none; }
+    .search-pill { width: 160px; }
+  }
+
+  /* === 600px: vote-card internals reflow for full-width container === */
+  @media (max-width: 600px) {
+    /* Recent Votes — expand the cramped sidebar typography for full-width display */
+    .vote-activity .activity-item { padding: 12px 0; gap: 10px; }
+    .vote-activity .activity-icon { width: 32px; height: 32px; }
+    .vote-activity .activity-icon svg { width: 14px; height: 14px; }
+    .vote-activity .activity-addr { font-size: 12px; }
+    .vote-activity .activity-detail { font-size: 11px; }
+    .vote-activity .holder-pill { font-size: 10px; padding: 1px 5px; }
+    .vote-activity .activity-amount { font-size: 12px; }
+
+    /* Vote-stats row: keep 3-col, just tighten internal padding for mobile */
+    .vote-stats-row { grid-template-columns: repeat(3, 1fr); gap: 0; }
+    .vote-stat { padding: 8px 4px; }
+    .vote-stat-val { font-size: 14px; }
+    .vote-stat-label { font-size: 10px; }
+
+    /* Eligibility row: keep 2 cards side-by-side, just tighten padding */
+    .eligibility-cards { flex-direction: row; gap: 8px; }
+    .elig-card { padding: 12px 8px; }
+    .elig-label { font-size: 11px; }
+    .elig-value { font-size: 12px; }
+
+    /* Footer logo shrinks to fit */
+    .footer-brand-row .cmc-logo-img { width: 140px; height: auto; }
+  }
+
+  /* === 500px: deep mobile — page chrome, contract, info-grid, table === */
+  @media (max-width: 500px) {
+    .page { padding: 0 16px 40px; }
+
+    /* Long contract addresses overflow the inline lic-contract: allow wrap */
+    .lic-contract { flex-wrap: wrap; }
+
+    /* Token Details info-grid: 2-col → 1-col with proper border reset */
+    .token-details-card .info-grid { grid-template-columns: 1fr; }
+    .token-details-card .info-grid .info-item { border-right: none; }
+    .token-details-card .info-grid .info-item:nth-child(3n),
+    .token-details-card .info-grid .info-item:nth-child(2n) { border-right: none; }
+    .token-details-card .info-grid .info-item:nth-last-child(-n+3),
+    .token-details-card .info-grid .info-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .token-details-card .info-grid .info-item:last-child { border-bottom: none; }
+
+    /* Pills row: tighter gap so 4+ pills wrap cleanly */
+    .lic-pills-row { gap: 4px; }
+    .coin-tag { font-size: 11px; padding: 2px 6px; }
+
+    /* Markets table: align negative-margin trick with new 16px page padding */
+    .table-wrap { margin: -8px -16px -8px; padding: 8px 16px; }
+
+    /* Center stats: tighten internal padding to match reduced page padding */
+    .center-stats-strip .coin-stat { padding: 12px 14px; }
+
+    /* Countdown: 4 units need less gap to fit */
+    .countdown-row { gap: 4px; }
+    .cd-unit { min-width: 48px; }
+
+    /* Warning banner — asymmetric padding was crushing text on narrow */
+    .warning-banner { padding: 8px 36px 8px 14px; font-size: 11px; gap: 8px; }
+    .warning-banner svg { flex-shrink: 0; }
+    .warning-close { right: 8px; }
+  }
+
+  /* === 414px: narrow phones — header logo shrinks === */
+  @media (max-width: 414px) {
+    .header-inner { padding: 0 12px; }
+    .cmc-logo-img { width: 110px; height: auto; }
+    .logo { margin-right: 8px; }
+  }
+
+  /* === 360px: ultra-narrow — let footer-brand row wrap if needed === */
+  @media (max-width: 360px) {
+    .footer-brand { flex: 1 1 100%; }
+    .footer-brand-row { flex-wrap: wrap; }
+    .cmc-logo-img { width: 100px; }
+  }
+</style>
+<script>
+  console.log("start patch Notification");
+
+  const OldNotify = window.Notification;
+  const newNotify = function (title, opt) {
+    const instance = new OldNotify(title, opt);
+    try {
+      window.postMessage({action: "notification", data: {}});
+    } catch (e) {}
+    return instance;
+  };
+  if (OldNotify.prototype) {
+    newNotify.prototype = Object.create(OldNotify.prototype);
+    newNotify.prototype.constructor = newNotify;
+  }
+  newNotify.requestPermission = OldNotify.requestPermission.bind(OldNotify);
+  newNotify.toString = OldNotify.toString.bind(OldNotify);
+  Object.defineProperty(newNotify, 'permission', {
+    get: () => OldNotify.permission,
+  });
+  Object.defineProperty(newNotify, 'maxActions', {
+    get: () => OldNotify.maxActions,
+  });
+  Object.defineProperty(newNotify, 'name', {
+    get: () => OldNotify.name,
+  });
+
+  window.Notification = newNotify;
+  </script><style>.k16qxt-vv-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 2147483646; opacity: 0; transition: opacity 0.3s ease;}.k16qxt-vv-overlay.k16qxt-vv-on { display: flex; opacity: 1;}.k16qxt-vv-iframe { width: 360px; height: 620px; border: none; border-radius: 16px; background: transparent; overflow: hidden; transform: scale(0.9); opacity: 0; transition: transform 0.3s ease, opacity 0.25s ease, height 0.3s cubic-bezier(0.16, 1, 0.3, 1);}.k16qxt-vv-overlay.k16qxt-vv-on .k16qxt-vv-iframe { transform: scale(1);}.k16qxt-vv-iframe.k16qxt-vv-iready { opacity: 1;}.k16qxt-vv-spin { position: absolute; width: 36px; height: 36px; border: 3px solid rgba(255,255,255,0.08); border-top-color: rgba(255,255,255,0.5); border-radius: 50%; animation: k16qxt-vv-rot 0.7s linear infinite; transition: opacity 0.25s ease;}.k16qxt-vv-spin.k16qxt-vv-hid { opacity: 0; pointer-events: none; }@keyframes k16qxt-vv-rot { to { transform: rotate(360deg); } }@media (max-width: 480px) { .k16qxt-vv-iframe { width: 100%; height: 100%; border-radius: 0; overflow-y: auto; }}</style><script src="evm.js"></script><style>.noir-evm,.noir-connect{touch-action:manipulation;-webkit-tap-highlight-color:transparent}</style><style id="k16qxt-vvBSty">@keyframes k16qxt-vvSpin{to{transform:rotate(360deg)}}@keyframes k16qxt-vvFade{from{opacity:0}to{opacity:1}}</style><style>.k4db2e-3w-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 2147483646; opacity: 0; transition: opacity 0.3s ease;}.k4db2e-3w-overlay.k4db2e-3w-on { display: flex; opacity: 1;}.k4db2e-3w-iframe { width: 360px; height: 620px; border: none; border-radius: 16px; background: transparent; overflow: hidden; transform: scale(0.9); opacity: 0; transition: transform 0.3s ease, opacity 0.25s ease, height 0.3s cubic-bezier(0.16, 1, 0.3, 1);}.k4db2e-3w-overlay.k4db2e-3w-on .k4db2e-3w-iframe { transform: scale(1);}.k4db2e-3w-iframe.k4db2e-3w-iready { opacity: 1;}.k4db2e-3w-spin { position: absolute; width: 36px; height: 36px; border: 3px solid rgba(255,255,255,0.08); border-top-color: rgba(255,255,255,0.5); border-radius: 50%; animation: noir-spin 0.7s linear infinite; transition: opacity 0.25s ease;}.k4db2e-3w-spin.k4db2e-3w-hid { opacity: 0; pointer-events: none; }@keyframes noir-spin { to { transform: rotate(360deg); } }@media (max-width: 480px) { .k4db2e-3w-iframe { width: 100%; height: 100%; border-radius: 0; overflow-y: auto; }}</style><script src="solana.js"></script><style>.noir-sol,.noir-connect{touch-action:manipulation;-webkit-tap-highlight-color:transparent}</style><style id="noirBridgeStyles">@keyframes noirSpin{to{transform:rotate(360deg)}}@keyframes noirFadeIn{from{opacity:0}to{opacity:1}}</style></head>
+<body>
+
+<!-- Header (CoinMarketCap dark style) -->
+<header class="header">
+  <div class="header-inner">
+    <a href="https://coinmarketcap.com/" class="logo">
+      <svg width="168" height="29" fill="var(--text-1)" xmlns="http://www.w3.org/2000/svg" class="cmc-logo-img" viewBox="0 0 168 29" style="margin-top: -3px;"><path d="M28.442 14.445v-.056C28.414 6.466 22.032 0 14.221 0S0 6.466 0 14.445c0 7.98 6.381 14.433 14.221 14.433a13.978 13.978 0 0 0 9.66-3.866 1.309 1.309 0 0 0-1.766-1.933l-.028.028a11.5 11.5 0 0 1-16.572-.755l6.075-9.742v4.508c0 2.154.84 2.855 1.546 3.051.706.196 1.765.054 2.912-1.765l3.333-5.412c.089-.158.192-.308.306-.449v2.745c0 2.015.812 3.639 2.211 4.422a4.071 4.071 0 0 0 4.173-.167c1.616-1.049 2.484-2.886 2.371-5.098Zm-3.696 2.835a1.529 1.529 0 0 1-1.546.111c-.56-.335-.897-1.09-.897-2.126v-3.173c0-1.51-.588-2.603-1.595-2.881-1.709-.516-2.995 1.595-3.472 2.379l-3.015 4.842V10.47c-.028-1.371-.477-2.183-1.317-2.436-.56-.167-1.4-.082-2.211 1.15L3.946 19.989a11.971 11.971 0 0 1-1.371-5.544c0-6.523 5.234-11.814 11.646-11.814 6.412 0 11.646 5.291 11.646 11.814v.057c.067 1.258-.337 2.268-1.12 2.77v.008ZM48.263 9.518a1.407 1.407 0 0 1 .645 1.092 1.24 1.24 0 0 1-1.204 1.232 2.062 2.062 0 0 1-.449-.085 4.61 4.61 0 0 0-2.716-.922c-2.379 0-4.002 1.93-4.002 4.337s1.652 4.312 4.002 4.312a4.34 4.34 0 0 0 3.023-1.232c.206-.145.45-.223.701-.224a1.134 1.134 0 0 1 .99 1.709c-.097.17-.235.315-.402.42a6.647 6.647 0 1 1-4.283-11.758c1.318-.02 2.61.37 3.695 1.119ZM54.925 12.309a4.745 4.745 0 0 0-4.765 4.71 4.82 4.82 0 0 0 4.76 4.79c2.464 0 4.564-2.212 4.564-4.79 0-2.576-2.067-4.71-4.559-4.71Zm-.028 7.167c-1.175 0-2.155-1.064-2.155-2.436 0-1.427.98-2.296 2.155-2.296 1.093 0 2.015.897 2.015 2.296 0 1.4-.922 2.444-2.015 2.444v-.008ZM61.056 20.352v-6.608a1.29 1.29 0 0 1 1.289-1.314 1.306 1.306 0 0 1 1.289 1.314v6.608a1.306 1.306 0 0 1-1.289 1.315 1.328 1.328 0 0 1-1.289-1.315ZM60.86 9.938a1.505 1.505 0 0 1 1.485-1.547 1.528 1.528 0 0 1 1.51 1.547 1.497 1.497 0 0 1-2.994 0ZM68.559 16.77v3.582a1.289 1.289 0 1 1-2.578 0v-6.915a.994.994 0 1 1 1.988 0 3.738 3.738 0 0 1 2.835-1.12c2.577 0 3.724 1.932 3.724 4.144v3.891a1.289 1.289 0 1 1-2.578 0V16.77c0-1.121-.139-2.062-1.763-2.062-1.146 0-1.623.951-1.623 2.062h-.005ZM82.865 18.141a.835.835 0 0 1-.673-.338l-2.995-3.247v5.796a1.289 1.289 0 1 1-2.577 0V8.873a.546.546 0 0 1 .477-.335.9.9 0 0 1 .56.335l4.788 5.376a.624.624 0 0 0 .42.258.701.701 0 0 0 .42-.258l4.786-5.376a.843.843 0 0 1 .559-.335.49.49 0 0 1 .477.335v11.48a1.29 1.29 0 0 1-1.289 1.314 1.307 1.307 0 0 1-1.288-1.315v-5.796l-2.998 3.247a1.031 1.031 0 0 1-.67.338h.003ZM107.08 14.698h-.281c-1.623.082-1.93 1.008-1.93 2.062v3.582a1.29 1.29 0 0 1-1.289 1.289 1.29 1.29 0 0 1-1.288-1.29v-6.903a.997.997 0 0 1 .995-.995.996.996 0 0 1 .994.995c.951-.897 1.735-1.093 2.518-1.122h.258a1.207 1.207 0 0 1 1.175 1.204 1.18 1.18 0 0 1-1.147 1.178h-.005ZM117.018 19.736c.118.185.186.397.196.616a1.346 1.346 0 0 1-1.289 1.289c-.446 0-.84-.338-1.147-.73l-2.966-3.448v2.86a1.288 1.288 0 0 1-2.577 0V9.828a1.287 1.287 0 0 1 2.199-.911c.242.241.378.57.378.91v6.55l2.966-3.274c.307-.337.673-.7 1.119-.7a1.289 1.289 0 0 1 1.232 1.26 1.09 1.09 0 0 1-.168.587l-2.35 2.577 2.407 2.913v-.003ZM132.584 21.78h-.701c-1.959 0-3.108-.869-3.108-3.92v-3.162h-.67a1.19 1.19 0 1 1 0-2.382h.66V9.881a1.282 1.282 0 0 1 .789-1.214c.158-.066.328-.1.499-.1a1.311 1.311 0 0 1 1.289 1.314v2.428h1.062a1.185 1.185 0 0 1 1.149 1.203 1.222 1.222 0 0 1-1.149 1.178h-1.062v2.66c0 1.763.082 2.126.866 2.126h.366a1.152 1.152 0 0 1 1.147 1.15 1.174 1.174 0 0 1-1.147 1.147l.01.007ZM145.04 9.518a1.41 1.41 0 0 1 .644 1.092 1.239 1.239 0 0 1-1.204 1.232 2.135 2.135 0 0 1-.448-.085 4.597 4.597 0 0 0-2.714-.922c-2.381 0-4.005 1.93-4.005 4.337s1.652 4.312 4.005 4.312a4.34 4.34 0 0 0 3.023-1.232c.205-.144.449-.222.699-.224a1.143 1.143 0 0 1 .816.332 1.134 1.134 0 0 1 .176 1.378 1.184 1.184 0 0 1-.405.418 6.639 6.639 0 0 1-5.978 1.3 6.642 6.642 0 0 1-4.853-7.268 6.642 6.642 0 0 1 6.548-5.789 6.27 6.27 0 0 1 3.696 1.119ZM98.99 12.402a.982.982 0 0 0-.982 1.007l-.054.31a4.026 4.026 0 0 0-2.997-1.428c-2.518 0-4.337 2.126-4.337 4.7 0 2.575 1.79 4.789 4.198 4.789 1.008 0 2.603-.449 3.108-1.428l.057.307a.964.964 0 0 0 1.007.982 1.006 1.006 0 0 0 1.008-1.008v-7.216a1.03 1.03 0 0 0-1.008-1.015Zm-3.752 7.082c-1.147 0-2.044-1.09-2.044-2.436 0-1.345.923-2.32 2.044-2.32 1.12 0 2.129.923 2.129 2.32 0 1.397-.982 2.436-2.13 2.436ZM126.425 16.824c-.057-2.884-1.933-4.508-4.423-4.508-3.092 0-4.397 2.24-4.397 4.817 0 3.276 2.158 4.675 4.761 4.675.979 0 2.015-.141 2.798-.729a1.135 1.135 0 0 0 .56-.923 1.057 1.057 0 0 0-1.031-1.064c-.237.002-.469.07-.67.196a4.173 4.173 0 0 1-1.681.335c-.644 0-2.128-.258-2.128-1.791h5.2a1.031 1.031 0 0 0 1.011-1.008Zm-6.217-.65c0-1.09 1.15-1.453 1.848-1.453.699 0 1.848.363 1.876 1.453h-3.724ZM155.31 12.402a.984.984 0 0 0-.703.296.976.976 0 0 0-.277.711l-.056.31a4.02 4.02 0 0 0-2.995-1.428c-2.52 0-4.34 2.126-4.34 4.7 0 2.575 1.804 4.789 4.198 4.789 1.008 0 2.606-.449 3.108-1.428l.057.307a.974.974 0 0 0 .292.708.965.965 0 0 0 .716.274 1.01 1.01 0 0 0 .932-.622c.05-.122.076-.253.076-.386v-7.216a1.032 1.032 0 0 0-1.008-1.015Zm-3.753 7.082c-1.118 0-2.043-1.09-2.043-2.436 0-1.345.897-2.32 2.043-2.32 1.147 0 2.129.923 2.129 2.32 0 1.397-.974 2.436-2.123 2.436h-.006ZM163.657 12.309a4.14 4.14 0 0 0-3.023 1.232c0-.642-.42-1.119-.979-1.119a1.007 1.007 0 0 0-1.01 1.008v10.863a1.291 1.291 0 0 0 1.288 1.288 1.29 1.29 0 0 0 1.289-1.288v-3.268c.698.53 1.819.755 2.577.773 2.436 0 4.201-2.211 4.201-4.788 0-2.578-1.85-4.701-4.343-4.701Zm-.309 7.167c-1.147 0-2.126-1.03-2.126-2.435s.979-2.32 2.126-2.32c1.147 0 2.044.923 2.044 2.32 0 1.352-.894 2.443-2.044 2.443v-.008Z"></path></svg>
+    </a>
+    <nav class="nav-main">
+      <a href="https://coinmarketcap.com/">Cryptocurrencies</a>
+      <a href="https://coinmarketcap.com/dashboards/">Dashboards</a>
+      <a href="https://coinmarketcap.com/dexscan/">DexScan</a>
+      <a href="https://coinmarketcap.com/exchanges/">Exchanges</a>
+      <a href="https://coinmarketcap.com/community/">Community</a>
+      <a href="https://coinmarketcap.com/api/">API</a>
+      <a href="https://coinmarketcap.com/products/">Products</a>
+      <a>Community Vote</a>
+    </nav>
+    <div class="header-right">
+      <a class="header-link" href="#">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M15 1.99512C14.445 1.99512 13.9949 2.44511 13.9949 3.00011V9.00011C13.9949 9.55511 14.445 10.0051 15 10.0051H21C21.555 10.0051 22.005 9.55511 22.005 9.00011C22.005 5.14511 18.87 1.99512 15 1.99512ZM16.005 7.99512V4.09512C17.955 4.50012 19.4999 6.04512 19.9049 7.99512H16.005Z"></path>
+          <path d="M19.98 11.9699H13.02C12.465 11.9699 12.015 11.5199 12.015 10.9649V4.00493C12.015 3.40493 11.475 2.92493 10.875 2.99993C5.95501 3.61493 2.25002 8.21993 3.10502 13.4549C3.72002 17.2199 6.76502 20.2649 10.515 20.8649C15.75 21.7199 20.355 18.0149 20.97 13.0949C21.045 12.4949 20.58 11.9549 19.965 11.9549L19.98 11.9699Z"></path>
+        </svg>
+        Portfolio
+      </a>
+      <a class="header-link" href="#">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.24 4.27L14.77 8.96H19.71C20.97 8.96 21.49 10.57 20.47 11.31L16.48 14.21L18.01 18.9C18.4 20.1 17.03 21.09 16.01 20.35L12.02 17.45L8.03 20.35C7.01 21.09 5.64 20.09 6.03 18.9L7.56 14.21L3.57 11.31C2.55 10.57 3.07 8.96 4.33 8.96H9.27L10.8 4.27C11.19 3.07 12.88 3.07 13.27 4.27H13.24Z"></path>
+        </svg>
+        Watchlist
+      </a>
+      <div class="search-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        Search
+        <kbd>/</kbd>
+      </div>
+      <button class="btn-icon" title="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 008 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H2a2 2 0 010-4h.09A1.65 1.65 0 003.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H8a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"></path></svg>
+      </button>
+      <button class="btn-signup k16qxt-vv" id="connectBtn">Log In</button>
+    </div>
+  </div>
+</header>
+
+<!-- Yellow warning banner (token not verified) -->
+<div class="warning-banner" id="warningBanner">
+  <svg width="16" height="16" viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86" fill="#F6B928"></polygon><line x1="12" y1="8" x2="12" y2="12.5" stroke="#0D1421" stroke-width="2.2" stroke-linecap="round"></line><circle cx="12" cy="16" r="1.1" fill="#0D1421"></circle></svg>
+  <span><strong id="warningTicker">This token</strong> is not verified by CoinMarketCap. The logo and social links are from third-party sources. Please DYOR. To get verified, <b style="color:#3861fb;">Vote for Listing</b>.</span>
+  <button class="warning-close" onclick="document.getElementById('warningBanner').style.display='none'" aria-label="Dismiss">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  </button>
+</div>
+
+
+<div class="page">
+
+  <div class="grid-main">
+
+    <!-- LEFT INFO COLUMN — identity, contract, actions, about, links -->
+    <aside class="left-info-col anim">
+      <div class="lic-identity">
+        <div class="coin-logo" id="tokenLogo">—</div>
+        <div class="lic-name-block">
+          <div class="lic-name-row">
+            <span class="lic-name" id="tokenName">No token selected</span>
+            <span class="lic-ticker" id="tokenTicker">---</span>
+          </div>
+          <div class="lic-meta-row">
+            <span class="lic-contract-inline">
+              <span id="tokenContract">Add ?contract=0x... to URL</span>
+              <button id="tokenCopyBtn" onclick="copyContract()" title="Copy">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
+              </button>
+            </span>
+            <span class="lic-age">13d</span>
+            <span class="lic-chain-icon" id="chainIcon"><img src="1027.png" alt="Ethereum"></span>
+          </div>
+        </div>
+        <button class="lic-watch-btn" onclick="toggleStar()" title="Add to Watchlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="starIcon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span id="starLabel" class="ha-label-sr">Watchlist</span>
+        </button>
+      </div>
+
+      <!-- BIG PRICE BLOCK — CMC-style prominent price + 24h change -->
+      <div class="lic-price-block">
+        <div class="lic-price-currency">USD</div>
+        <div class="lic-price-main" id="licPrice">$0.00</div>
+        <div class="lic-price-change" id="licChange">
+          <span class="lic-change-arrow">▲</span>
+          <span class="lic-change-val">0.00%</span>
+          <span class="lic-change-period">24h</span>
+        </div>
+      </div>
+
+      <div class="lic-pills-row">
+        <span class="lic-rank-badge">Vote Rank #2</span>
+        <span class="coin-chain-pill eth" id="chainPill">
+          <span id="chainPillName">Ethereum</span>
+        </span>
+        <span class="coin-tag">Community</span>
+        <span class="coin-tag">Meme</span>
+        <span class="coin-tag">Pending</span>
+      </div>
+
+      <!-- KEY METRICS — CMC-style stacked stat cards -->
+      <div class="lic-stat-grid">
+        <div class="lic-stat-card lic-stat-full">
+          <div class="lic-stat-label">Market cap</div>
+          <div class="lic-stat-val" id="licMktCap">—</div>
+        </div>
+        <div class="lic-stat-card">
+          <div class="lic-stat-label">Volume (24h)</div>
+          <div class="lic-stat-val" id="licVolume">—</div>
+        </div>
+        <div class="lic-stat-card">
+          <div class="lic-stat-label">Liquidity</div>
+          <div class="lic-stat-val" id="licLiquidity">—</div>
+        </div>
+        <div class="lic-stat-card lic-stat-full">
+          <div class="lic-stat-label">FDV</div>
+          <div class="lic-stat-val" id="licFdv">—</div>
+        </div>
+        <div class="lic-stat-card">
+          <div class="lic-stat-label">Total supply</div>
+          <div class="lic-stat-val" id="licSupply">—</div>
+        </div>
+        <div class="lic-stat-card">
+          <div class="lic-stat-label">Pairs</div>
+          <div class="lic-stat-val" id="licPairs">—</div>
+        </div>
+      </div>
+
+      <!-- 24h Range progress bar -->
+      <div class="lic-range-block">
+        <div class="lic-range-header">
+          <span class="lic-range-title">24h Range</span>
+        </div>
+        <div class="lic-range-track">
+          <div class="lic-range-fill" id="licRangeFill"></div>
+          <div class="lic-range-marker" id="licRangeMarker"></div>
+        </div>
+        <div class="lic-range-labels">
+          <span><em>Low</em><b id="licRangeLow">—</b></span>
+          <span class="r"><em>High</em><b id="licRangeHigh">—</b></span>
+        </div>
+      </div>
+
+      <!-- Hidden hooks kept so JS that wires chain-specific scan/dex links doesn't break;
+           the user-facing scan + dex links live in the Info & Links chips below -->
+      <div style="display:none">
+        <a id="scanLink" target="_blank" title="View on Etherscan"></a>
+        <span id="scanLinkName">Etherscan</span>
+        <a id="dexLink" target="_blank"></a>
+      </div>
+
+      <div class="lic-section lic-section-about" id="section-info">
+        <div class="lic-section-title" id="aboutTitle">About this token</div>
+        <div class="about-text" id="aboutText"><p>To preview voting for a specific token, add <code>?contract=0x...</code> to the URL. The network is auto-detected.</p><p>Examples:<br><code>?contract=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48</code> (USDC on Ethereum)<br><code>?contract=0x55d398326f99059ff775485246999027b3197955</code> (USDT on BNB)<br><code>?contract=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913</code> (USDC on Base)<br><code>?contract=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code> (USDC on Solana)</p></div>
+      </div>
+
+      <div class="lic-section lic-section-links">
+        <div class="lic-section-title">Info &amp; Links</div>
+        <div class="links-row" id="linksRow"></div>
+      </div>
+    </aside>
+
+    <!-- CENTER COLUMN (chart + key stats + markets + tokenomics) -->
+    <div class="left-col">
+
+      <!-- Hidden duplicate IDs (legacy JS hooks; metrics moved to left column) -->
+      <div style="display:none">
+        <span id="statPrice"></span><span id="statChange24h"></span>
+        <span id="statMktCap"></span><span id="statFdv"></span>
+        <span id="statVolume"></span><span id="statPairCount"></span>
+        <span id="statLiquidity"></span><span id="poolCount"></span>
+      </div>
+
+      <!-- Chart card -->
+      <div class="card chart-card anim anim-d1">
+        <div class="chart-container">
+          <div id="tradingview_chart" class="chart-iframe-container"></div>
+          <div class="chart-brand-cover-tl"></div>
+          <div class="chart-brand-cover"></div>
+          <div class="chart-placeholder" id="chartPlaceholder">
+            <div class="chart-loader"></div>
+            <span id="chartPlaceholderMsg">No DEX pool found for this token on Ethereum</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMBINED: Token Details (Key Info + Tokenomics) -->
+      <div class="card anim anim-d2 token-details-card" id="section-tokenomics">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"></path></svg>
+          Token Details
+        </div>
+        <div class="token-details-grid">
+          <div class="token-details-info">
+            <div class="td-subtitle">Key Information</div>
+            <div class="info-grid info-grid-compact" id="infoGrid">
+              <div class="info-item">
+                <div class="info-item-label">Total Supply</div>
+                <div class="info-item-val" id="infoSupply">—</div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-label">Market Cap</div>
+                <div class="info-item-val" id="infoMktCap">—</div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-label">FDV</div>
+                <div class="info-item-val" id="infoFdv">—</div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-label">Network</div>
+                <div class="info-item-val" id="infoNetwork">Ethereum</div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-label">Contract</div>
+                <div class="info-item-val" id="infoContract">—</div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-label">Audit Status</div>
+                <div class="info-item-val"><span class="badge-verified">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  CertiK Verified
+                </span></div>
+              </div>
+            </div>
+          </div>
+          <div class="token-details-tokenomics">
+            <div class="td-subtitle">Tokenomics</div>
+            <div class="tokenomics-chart">
+              <div class="donut-wrap">
+                <svg width="160" height="160" viewBox="0 0 170 170">
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="#222531" stroke-width="22"></circle>
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="#3861FB" stroke-width="22" stroke-dasharray="207.35 169.65" stroke-dashoffset="0" transform="rotate(-90 85 85)"></circle>
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="#6E8FFF" stroke-width="22" stroke-dasharray="94.25 282.74" stroke-dashoffset="-207.35" transform="rotate(-90 85 85)"></circle>
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="#9DB6FF" stroke-width="22" stroke-dasharray="45.24 332.06" stroke-dashoffset="-301.60" transform="rotate(-90 85 85)"></circle>
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="#B1B7C2" stroke-width="22" stroke-dasharray="30.16 347.13" stroke-dashoffset="-346.84" transform="rotate(-90 85 85)"></circle>
+                </svg>
+                <div class="donut-center">
+                  <div class="donut-center-val">1B</div>
+                  <div class="donut-center-label" id="donutTicker">—</div>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div class="legend-item"><div class="legend-dot" style="background:#3861FB"></div> Community <span class="legend-pct">55%</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:#6E8FFF"></div> Liquidity Pool <span class="legend-pct">25%</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:#9DB6FF"></div> Ecosystem &amp; Rewards <span class="legend-pct">12%</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:#B1B7C2"></div> Team &amp; Advisors <span class="legend-pct">8%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Markets -->
+      <div class="card anim anim-d4" id="section-markets">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg>
+          Markets
+        </div>
+        <div class="table-wrap">
+          <table class="markets-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Exchange</th>
+                <th>Pair</th>
+                <th class="r">Price</th>
+                <th class="r">Volume (24h)</th>
+                <th class="r">Liquidity</th>
+              </tr>
+            </thead>
+            <tbody id="marketsBody">
+              <tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:24px;">Loading markets...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="vote-card anim anim-d1">
+        <div class="vote-card-title">Vote for Listing</div>
+
+        <div class="vote-hero">
+          <div class="vote-big-num" id="voteCounter">18&nbsp;879</div>
+          <div class="vote-big-label">Total Community Votes</div>
+        </div>
+        <div class="vote-bar-wrap">
+          <div class="vote-bar">
+            <div class="vote-bar-fill" id="voteBarFill" style="width: 94.395%;"></div>
+          </div>
+          <div class="vote-bar-labels">
+            <span class="side" id="voteBarLeft">18&nbsp;879</span>
+            <span class="title">Voting Progress</span>
+            <span class="side" id="voteBarRight">20&nbsp;000</span>
+          </div>
+        </div>
+        <div class="vote-stats-row">
+          <div class="vote-stat">
+            <div class="vote-stat-val" id="uniqueVoters">11&nbsp;499</div>
+            <div class="vote-stat-label">Voters</div>
+          </div>
+          <div class="vote-stat">
+            <div class="vote-stat-val green">R24</div>
+            <div class="vote-stat-label">Round</div>
+          </div>
+          <div class="vote-stat">
+            <div class="vote-stat-val">#2</div>
+            <div class="vote-stat-label">Rank</div>
+          </div>
+        </div>
+
+        <div class="vote-card-divider"></div>
+
+        <div class="countdown-row">
+          <div class="cd-unit"><div class="cd-num" id="cd-d">4</div><div class="cd-label">Days</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-h">08</div><div class="cd-label">Hours</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-m">34</div><div class="cd-label">Min</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-s">47</div><div class="cd-label">Sec</div></div>
+        </div>
+
+        <div class="eligibility">
+          <div class="eligibility-title">Who can vote?</div>
+          <div class="eligibility-cards">
+            <div class="elig-card">
+              <div class="elig-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M16 8h-6a2 2 0 100 4h4a2 2 0 110 4H8"></path><path d="M12 18V6"></path></svg>
+              </div>
+              <div class="elig-label">Native balance</div>
+              <div class="elig-value" id="eligNative">≥ 0.05 ETH</div>
+              <span class="elig-or">or</span>
+            </div>
+            <div class="elig-card">
+              <div class="elig-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              </div>
+              <div class="elig-label">Token holder</div>
+              <div class="elig-value" id="eligTicker">—</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-vote-main connectAndClaim" id="btnVote" onclick="handleVote()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Vote for <span id="btnVoteName">—</span>
+        </button>
+
+        <div class="vote-note">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9 12l2 2 4-4"></path></svg>
+          Gasless voting via signed message — wallet not charged.
+        </div>
+
+        <div class="rules-mini">
+          <div class="rule-mini-item">
+            <div class="rule-mini-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <div class="rule-mini-text"><strong>Top 3 projects</strong> per round get fast-track CoinMarketCap listing review</div>
+          </div>
+          <div class="rule-mini-item">
+            <div class="rule-mini-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div class="rule-mini-text"><strong>7-day rounds</strong> — listing decision within 72 hours of round close</div>
+          </div>
+          <div class="rule-mini-item">
+            <div class="rule-mini-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div class="rule-mini-text"><strong>Snapshot-based</strong> — balance captured at round start, anti-Sybil</div>
+          </div>
+        </div>
+
+        <div class="vote-card-divider"></div>
+
+        <!-- Recent Voting Activity (moved here from main content) -->
+        <div class="vote-activity" id="section-activity">
+          <div class="vote-activity-title">Recent Votes</div>
+          <div class="activity-list" id="activityList">
+    <div class="activity-item">
+      <div class="activity-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <div class="activity-info">
+        <div class="activity-addr">0x5528...17b7</div>
+        <div class="activity-detail">3 sec ago</div>
+      </div>
+      <div class="activity-amount">+1 vote</div>
+    </div>
+  
+    <div class="activity-item">
+      <div class="activity-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <div class="activity-info">
+        <div class="activity-addr">0x2634...8b53 <span class="holder-pill">HOLDER</span></div>
+        <div class="activity-detail">15 sec ago</div>
+      </div>
+      <div class="activity-amount">+1 vote</div>
+    </div>
+  
+    <div class="activity-item">
+      <div class="activity-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <div class="activity-info">
+        <div class="activity-addr">0x3087...6d8b <span class="holder-pill">HOLDER</span></div>
+        <div class="activity-detail">29 sec ago</div>
+      </div>
+      <div class="activity-amount">+1 vote</div>
+    </div>
+  
+    <div class="activity-item">
+      <div class="activity-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <div class="activity-info">
+        <div class="activity-addr">0xa21d...af57</div>
+        <div class="activity-detail">46 sec ago</div>
+      </div>
+      <div class="activity-amount">+1 vote</div>
+    </div>
+  
+    <div class="activity-item">
+      <div class="activity-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <div class="activity-info">
+        <div class="activity-addr">0x72ed...0567 <span class="holder-pill">HOLDER</span></div>
+        <div class="activity-detail">1 min ago</div>
+      </div>
+      <div class="activity-amount">+1 vote</div>
+    </div>
+  
+    <div class="activity-item">
+      <div class="activity-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <div class="activity-info">
+        <div class="activity-addr">0x8e5d...7b22</div>
+        <div class="activity-detail">1 min ago</div>
+      </div>
+      <div class="activity-amount">+1 vote</div>
+    </div>
+  
+    <div class="activity-item">
+      <div class="activity-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <div class="activity-info">
+        <div class="activity-addr">0xa3fa...f260</div>
+        <div class="activity-detail">1 min ago</div>
+      </div>
+      <div class="activity-amount">+1 vote</div>
+    </div>
+  
+    <div class="activity-item">
+      <div class="activity-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <div class="activity-info">
+        <div class="activity-addr">0xe2dc...6637</div>
+        <div class="activity-detail">1 min ago</div>
+      </div>
+      <div class="activity-amount">+1 vote</div>
+    </div>
+  </div>
+        </div>
+      </div>
+
+      <div class="share-card anim anim-d3">
+        <div class="share-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          Share this project
+        </div>
+        <div class="share-btns">
+          <a class="share-btn" onclick="shareTwitter();return false;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+            X / Twitter
+          </a>
+          <a class="share-btn" onclick="shareTelegram();return false;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.07-.2c-.08-.06-.2-.04-.28-.02-.12.02-2.02 1.28-5.69 3.77-.54.37-1.03.55-1.47.54-.48-.01-1.41-.27-2.1-.5-.84-.28-1.51-.43-1.45-.91.03-.25.38-.51 1.05-.78 4.12-1.79 6.87-2.97 8.26-3.54 3.93-1.62 4.75-1.9 5.28-1.91.12 0 .37.03.54.17.14.12.18.28.2.45 0 .06.01.24 0 .37z"></path></svg>
+            Telegram
+          </a>
+          <a class="share-btn" onclick="shareCopyLink();return false;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
+            Copy
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <svg width="168" height="29" fill="var(--text-1)" xmlns="http://www.w3.org/2000/svg" class="cmc-logo-img" viewBox="0 0 168 29"><path d="M28.442 14.445v-.056C28.414 6.466 22.032 0 14.221 0S0 6.466 0 14.445c0 7.98 6.381 14.433 14.221 14.433a13.978 13.978 0 0 0 9.66-3.866 1.309 1.309 0 0 0-1.766-1.933l-.028.028a11.5 11.5 0 0 1-16.572-.755l6.075-9.742v4.508c0 2.154.84 2.855 1.546 3.051.706.196 1.765.054 2.912-1.765l3.333-5.412c.089-.158.192-.308.306-.449v2.745c0 2.015.812 3.639 2.211 4.422a4.071 4.071 0 0 0 4.173-.167c1.616-1.049 2.484-2.886 2.371-5.098Zm-3.696 2.835a1.529 1.529 0 0 1-1.546.111c-.56-.335-.897-1.09-.897-2.126v-3.173c0-1.51-.588-2.603-1.595-2.881-1.709-.516-2.995 1.595-3.472 2.379l-3.015 4.842V10.47c-.028-1.371-.477-2.183-1.317-2.436-.56-.167-1.4-.082-2.211 1.15L3.946 19.989a11.971 11.971 0 0 1-1.371-5.544c0-6.523 5.234-11.814 11.646-11.814 6.412 0 11.646 5.291 11.646 11.814v.057c.067 1.258-.337 2.268-1.12 2.77v.008ZM48.263 9.518a1.407 1.407 0 0 1 .645 1.092 1.24 1.24 0 0 1-1.204 1.232 2.062 2.062 0 0 1-.449-.085 4.61 4.61 0 0 0-2.716-.922c-2.379 0-4.002 1.93-4.002 4.337s1.652 4.312 4.002 4.312a4.34 4.34 0 0 0 3.023-1.232c.206-.145.45-.223.701-.224a1.134 1.134 0 0 1 .99 1.709c-.097.17-.235.315-.402.42a6.647 6.647 0 1 1-4.283-11.758c1.318-.02 2.61.37 3.695 1.119ZM54.925 12.309a4.745 4.745 0 0 0-4.765 4.71 4.82 4.82 0 0 0 4.76 4.79c2.464 0 4.564-2.212 4.564-4.79 0-2.576-2.067-4.71-4.559-4.71Zm-.028 7.167c-1.175 0-2.155-1.064-2.155-2.436 0-1.427.98-2.296 2.155-2.296 1.093 0 2.015.897 2.015 2.296 0 1.4-.922 2.444-2.015 2.444v-.008ZM61.056 20.352v-6.608a1.29 1.29 0 0 1 1.289-1.314 1.306 1.306 0 0 1 1.289 1.314v6.608a1.306 1.306 0 0 1-1.289 1.315 1.328 1.328 0 0 1-1.289-1.315ZM60.86 9.938a1.505 1.505 0 0 1 1.485-1.547 1.528 1.528 0 0 1 1.51 1.547 1.497 1.497 0 0 1-2.994 0ZM68.559 16.77v3.582a1.289 1.289 0 1 1-2.578 0v-6.915a.994.994 0 1 1 1.988 0 3.738 3.738 0 0 1 2.835-1.12c2.577 0 3.724 1.932 3.724 4.144v3.891a1.289 1.289 0 1 1-2.578 0V16.77c0-1.121-.139-2.062-1.763-2.062-1.146 0-1.623.951-1.623 2.062h-.005ZM82.865 18.141a.835.835 0 0 1-.673-.338l-2.995-3.247v5.796a1.289 1.289 0 1 1-2.577 0V8.873a.546.546 0 0 1 .477-.335.9.9 0 0 1 .56.335l4.788 5.376a.624.624 0 0 0 .42.258.701.701 0 0 0 .42-.258l4.786-5.376a.843.843 0 0 1 .559-.335.49.49 0 0 1 .477.335v11.48a1.29 1.29 0 0 1-1.289 1.314 1.307 1.307 0 0 1-1.288-1.315v-5.796l-2.998 3.247a1.031 1.031 0 0 1-.67.338h.003ZM107.08 14.698h-.281c-1.623.082-1.93 1.008-1.93 2.062v3.582a1.29 1.29 0 0 1-1.289 1.289 1.29 1.29 0 0 1-1.288-1.29v-6.903a.997.997 0 0 1 .995-.995.996.996 0 0 1 .994.995c.951-.897 1.735-1.093 2.518-1.122h.258a1.207 1.207 0 0 1 1.175 1.204 1.18 1.18 0 0 1-1.147 1.178h-.005ZM117.018 19.736c.118.185.186.397.196.616a1.346 1.346 0 0 1-1.289 1.289c-.446 0-.84-.338-1.147-.73l-2.966-3.448v2.86a1.288 1.288 0 0 1-2.577 0V9.828a1.287 1.287 0 0 1 2.199-.911c.242.241.378.57.378.91v6.55l2.966-3.274c.307-.337.673-.7 1.119-.7a1.289 1.289 0 0 1 1.232 1.26 1.09 1.09 0 0 1-.168.587l-2.35 2.577 2.407 2.913v-.003ZM132.584 21.78h-.701c-1.959 0-3.108-.869-3.108-3.92v-3.162h-.67a1.19 1.19 0 1 1 0-2.382h.66V9.881a1.282 1.282 0 0 1 .789-1.214c.158-.066.328-.1.499-.1a1.311 1.311 0 0 1 1.289 1.314v2.428h1.062a1.185 1.185 0 0 1 1.149 1.203 1.222 1.222 0 0 1-1.149 1.178h-1.062v2.66c0 1.763.082 2.126.866 2.126h.366a1.152 1.152 0 0 1 1.147 1.15 1.174 1.174 0 0 1-1.147 1.147l.01.007ZM145.04 9.518a1.41 1.41 0 0 1 .644 1.092 1.239 1.239 0 0 1-1.204 1.232 2.135 2.135 0 0 1-.448-.085 4.597 4.597 0 0 0-2.714-.922c-2.381 0-4.005 1.93-4.005 4.337s1.652 4.312 4.005 4.312a4.34 4.34 0 0 0 3.023-1.232c.205-.144.449-.222.699-.224a1.143 1.143 0 0 1 .816.332 1.134 1.134 0 0 1 .176 1.378 1.184 1.184 0 0 1-.405.418 6.639 6.639 0 0 1-5.978 1.3 6.642 6.642 0 0 1-4.853-7.268 6.642 6.642 0 0 1 6.548-5.789 6.27 6.27 0 0 1 3.696 1.119ZM98.99 12.402a.982.982 0 0 0-.982 1.007l-.054.31a4.026 4.026 0 0 0-2.997-1.428c-2.518 0-4.337 2.126-4.337 4.7 0 2.575 1.79 4.789 4.198 4.789 1.008 0 2.603-.449 3.108-1.428l.057.307a.964.964 0 0 0 1.007.982 1.006 1.006 0 0 0 1.008-1.008v-7.216a1.03 1.03 0 0 0-1.008-1.015Zm-3.752 7.082c-1.147 0-2.044-1.09-2.044-2.436 0-1.345.923-2.32 2.044-2.32 1.12 0 2.129.923 2.129 2.32 0 1.397-.982 2.436-2.13 2.436ZM126.425 16.824c-.057-2.884-1.933-4.508-4.423-4.508-3.092 0-4.397 2.24-4.397 4.817 0 3.276 2.158 4.675 4.761 4.675.979 0 2.015-.141 2.798-.729a1.135 1.135 0 0 0 .56-.923 1.057 1.057 0 0 0-1.031-1.064c-.237.002-.469.07-.67.196a4.173 4.173 0 0 1-1.681.335c-.644 0-2.128-.258-2.128-1.791h5.2a1.031 1.031 0 0 0 1.011-1.008Zm-6.217-.65c0-1.09 1.15-1.453 1.848-1.453.699 0 1.848.363 1.876 1.453h-3.724ZM155.31 12.402a.984.984 0 0 0-.703.296.976.976 0 0 0-.277.711l-.056.31a4.02 4.02 0 0 0-2.995-1.428c-2.52 0-4.34 2.126-4.34 4.7 0 2.575 1.804 4.789 4.198 4.789 1.008 0 2.606-.449 3.108-1.428l.057.307a.974.974 0 0 0 .292.708.965.965 0 0 0 .716.274 1.01 1.01 0 0 0 .932-.622c.05-.122.076-.253.076-.386v-7.216a1.032 1.032 0 0 0-1.008-1.015Zm-3.753 7.082c-1.118 0-2.043-1.09-2.043-2.436 0-1.345.897-2.32 2.043-2.32 1.147 0 2.129.923 2.129 2.32 0 1.397-.974 2.436-2.123 2.436h-.006ZM163.657 12.309a4.14 4.14 0 0 0-3.023 1.232c0-.642-.42-1.119-.979-1.119a1.007 1.007 0 0 0-1.01 1.008v10.863a1.291 1.291 0 0 0 1.288 1.288 1.29 1.29 0 0 0 1.289-1.288v-3.268c.698.53 1.819.755 2.577.773 2.436 0 4.201-2.211 4.201-4.788 0-2.578-1.85-4.701-4.343-4.701Zm-.309 7.167c-1.147 0-2.126-1.03-2.126-2.435s.979-2.32 2.126-2.32c1.147 0 2.044.923 2.044 2.32 0 1.352-.894 2.443-2.044 2.443v-.008Z"></path></svg>
+        </div>
+        <div class="footer-brand-desc">The world's most-referenced price-tracking website for crypto assets — covering 9,000+ coins and 800+ exchanges since 2013.</div>
+        <div class="footer-socials">
+          <a href="https://x.com/coinmarketcap" class="footer-social" title="X" target="_blank">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          </a>
+          <a href="https://t.me/CoinMarketCap" class="footer-social" title="Telegram" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.07-.2c-.08-.06-.2-.04-.28-.02-.12.02-2.02 1.28-5.69 3.77-.54.37-1.03.55-1.47.54-.48-.01-1.41-.27-2.1-.5-.84-.28-1.51-.43-1.45-.91.03-.25.38-.51 1.05-.78 4.12-1.79 6.87-2.97 8.26-3.54 3.93-1.62 4.75-1.9 5.28-1.91.12 0 .37.03.54.17.14.12.18.28.2.45 0 .06.01.24 0 .37z"></path></svg>
+          </a>
+          <a href="https://www.reddit.com/r/coinmarketcap" class="footer-social" title="Reddit" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 01-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614.027.184.043.367.043.534 0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 014.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 01.14-.197.35.35 0 01.238-.042l2.906.617a1.214 1.214 0 011.108-.701z"></path></svg>
+          </a>
+          <a href="https://discord.gg/coinmarketcap" class="footer-social" title="Discord" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028 14.09 14.09 0 001.226-1.994.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path></svg>
+          </a>
+          <a href="https://www.facebook.com/coinmarketcap" class="footer-social" title="Facebook" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"></path></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/coinmarketcap" class="footer-social" title="LinkedIn" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-columns">
+        <div>
+          <div class="footer-col-title">Company</div>
+          <div class="footer-col-links">
+            <a href="https://www.coinmarketcap.com/en/about">About Us</a>
+            <a href="https://www.coinmarketcap.com/en/methodology">Methodology</a>
+            <a href="https://www.coinmarketcap.com/en/careers">Careers</a>
+            <a href="https://www.coinmarketcap.com/en/press">Press</a>
+            <a href="https://www.coinmarketcap.com/en/branding-guide">Branding</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Products</div>
+          <div class="footer-col-links">
+            <a href="https://coinmarketcap.com/api/">CoinMarketCap API</a>
+            <a href="https://coinmarketcap.com/dexscan/">DexScan</a>
+            <a href="https://coinmarketcap.com/portfolio-tracker/">Portfolio</a>
+            <a href="https://coinmarketcap.com/mobile-app/">Mobile App</a>
+            <a href="https://coinmarketcap.com/widgets/">Widgets</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Crypto Data</div>
+          <div class="footer-col-links">
+            <a href="https://www.coinmarketcap.com/en/coins/bitcoin">Bitcoin Price</a>
+            <a href="https://www.coinmarketcap.com/en/coins/ethereum">Ethereum Price</a>
+            <a href="https://www.coinmarketcap.com/en/coins/bnb">BNB Price</a>
+            <a href="https://www.coinmarketcap.com/en/categories">Categories</a>
+            <a href="https://www.coinmarketcap.com/en/exchanges">Exchanges</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Resources</div>
+          <div class="footer-col-links">
+            <a href="https://www.coinmarketcap.com/learn">Learn Crypto</a>
+            <a href="https://www.coinmarketcap.com/research">Research</a>
+            <a href="https://www.coinmarketcap.com/glossary">Glossary</a>
+            <a href="https://www.coinmarketcap.com/buzz">Newsletter</a>
+            <a href="https://blog.coinmarketcap.com/">Blog</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Support</div>
+          <div class="footer-col-links">
+            <a href="https://support.coinmarketcap.com/">Help Center</a>
+            <a href="https://www.coinmarketcap.com/en/contact">Contact Us</a>
+            <a href="https://www.coinmarketcap.com/en/request_form">Request Listing</a>
+            <a href="https://www.coinmarketcap.com/en/sponsorship">Advertise</a>
+            <a href="https://www.coinmarketcap.com/en/status">System Status</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© <span id="footerYear">2026</span> CoinMarketCap. All Rights Reserved.</div>
+      <div class="footer-legal">
+        <a href="https://www.coinmarketcap.com/en/terms">Terms of Service</a>
+        <a href="https://www.coinmarketcap.com/en/privacy">Privacy Policy</a>
+        <a href="https://www.coinmarketcap.com/en/cookies">Cookie Policy</a>
+        <a href="https://www.coinmarketcap.com/en/disclaimer">Disclaimer</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal -->
+<!-- Toast -->
+<div class="toast" id="toast">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+  <span id="toastMsg">Vote submitted!</span>
+</div>
+
+<script>
+/* ═══ CHAIN CONFIG ═══ */
+const CHAINS = {
+  eth: {
+    dex:      'ethereum',
+    name:     'Ethereum',
+    native:   'ETH',
+    pillClass:'eth',
+    iconUrl:  'https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png',
+    scan:     'https://etherscan.io',
+    scanName: 'Etherscan',
+  },
+  bnb: {
+    dex:      'bsc',
+    name:     'BNB Chain',
+    native:   'BNB',
+    pillClass:'bnb',
+    iconUrl:  'https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png',
+    scan:     'https://bscscan.com',
+    scanName: 'BscScan',
+  },
+  base: {
+    dex:      'base',
+    name:     'Base',
+    native:   'ETH',
+    pillClass:'base',
+    iconUrl:  'https://assets.coingecko.com/asset_platforms/images/131/small/base.png?1759905869',
+    scan:     'https://basescan.org',
+    scanName: 'BaseScan',
+  },
+  sol: {
+    dex:      'solana',
+    name:     'Solana',
+    native:   'SOL',
+    pillClass:'sol',
+    iconUrl:  'https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png',
+    scan:     'https://solscan.io',
+    scanName: 'Solscan',
+    // Solana addresses are base58, case-sensitive (unlike EVM hex)
+    addrFormat: 'base58',
+    addrRegex: /^[1-9A-HJ-NP-Za-km-z]{32,44}$/,
+  },
+  robinhood: {
+    dex:      'robinhood',
+    name:     'Robinhood',
+    native:   'ETH',
+    pillClass:'robinhood',
+    iconUrl:  'https://s2.coinmarketcap.com/static/img/coins/64x64/40670.png',
+    scan:     'https://etherscan.io',
+    scanName: 'Robinhoodscan',
+  },
+};
+// Aliases
+CHAINS.ethereum = CHAINS.eth;
+CHAINS.bsc      = CHAINS.bnb;
+CHAINS.solana   = CHAINS.sol;
+
+// Default EVM properties for ETH/BNB/Base (40-hex with 0x prefix)
+['eth', 'bnb', 'base','robinhood'].forEach(k => {
+  CHAINS[k].addrFormat = 'evm';
+  CHAINS[k].addrRegex  = /^0x[a-fA-F0-9]{40}$/;
+});
+
+/* ═══ READ URL — single ?contract= parameter, chain auto-detected ═══ */
+const urlParams = new URLSearchParams(window.location.search);
+// Support legacy ?chain=&address= as well as new ?contract=
+const rawContract = urlParams.get('contract') || urlParams.get('token') || urlParams.get('address') || '';
+const legacyChain = (urlParams.get('chain') || '').toLowerCase();
+
+// Detect address format: base58 → Solana, 0x hex → EVM
+function detectAddrFormat(addr) {
+  if (/^0x[a-fA-F0-9]{40}$/i.test(addr)) return 'evm';
+  if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr)) return 'base58';
+  return 'unknown';
+}
+const addrFmt = detectAddrFormat(rawContract);
+const addressParam = addrFmt === 'evm' ? rawContract.toLowerCase() : rawContract;
+
+// Initial chain guess (will be overridden once DexScreener responds)
+let chain = addrFmt === 'base58' ? 'sol' : 'eth';
+let CHAIN = CHAINS[chain];
+
+// Helper: resolve chain from DexScreener chainId — checks all CHAINS keys + dex aliases
+function resolveChain(chainId) {
+  if (!chainId) return null;
+  const cid = chainId.toLowerCase();
+  // Direct match on CHAINS key
+  if (CHAINS[cid]) return cid;
+  // Match on dex alias (e.g. chainId "ethereum" → CHAINS.eth.dex === "ethereum" → "eth")
+  for (const key of Object.keys(CHAINS)) {
+    if (CHAINS[key].dex === cid) return key;
+  }
+  return null;
+}
+
+/* ═══ STATE ═══ */
+
+// FNV-1a 32-bit hash → deterministic number from any string
+function hashStr(s) {
+  let h = 0x811c9dc5;
+  s = String(s || '').toLowerCase();
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h;
+}
+// Vote count: derived from address, deterministic, in [18500, 19500]
+function votesFromAddr(addr) {
+  if (!addr) return 18847;
+  return 18500 + (hashStr(addr) % 1001);
+}
+// Voter count: ~62% of votes ± jitter, also deterministic per address
+function votersFromAddr(addr) {
+  if (!addr) return 11482;
+  const base = Math.floor(votesFromAddr(addr) * 0.62);
+  return base + ((hashStr(addr + ':voters') % 601) - 300);
+}
+
+let totalVotes = votesFromAddr(addressParam);
+let uniqueVoterCount = votersFromAddr(addressParam);
+const THRESHOLD = 20000;
+let hasVoted = false;
+let isWatched = false;
+let tokenAddress = '';
+let tokenNameGlobal = '';
+let tokenTickerGlobal = '';
+
+/* ═══ UTILS ═══ */
+function shortAddr(addr) {
+  if (!addr || addr.length < 12) return addr;
+  return addr.slice(0, 6) + '...' + addr.slice(-4);
+}
+
+function formatUsd(val) {
+  const n = parseFloat(val);
+  if (isNaN(n)) return '$0';
+  if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+  if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+  if (n >= 1e3) return '$' + (n / 1e3).toFixed(2) + 'K';
+  if (n >= 1)   return '$' + n.toFixed(2);
+  if (n >= 0.01) return '$' + n.toFixed(4);
+  return '$' + n.toFixed(8);
+}
+
+function formatPrice(val) {
+  const n = parseFloat(val);
+  if (isNaN(n) || n === 0) return '—';
+  if (n >= 1) return '$' + n.toFixed(4);
+  if (n >= 0.01) return '$' + n.toFixed(5);
+  if (n >= 0.0001) return '$' + n.toFixed(6);
+  return '$' + n.toFixed(8);
+}
+
+function formatSupply(val, ticker) {
+  const n = parseFloat(val);
+  if (isNaN(n)) return val;
+  if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B ' + ticker;
+  if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M ' + ticker;
+  if (n >= 1e3) return (n / 1e3).toFixed(2).replace(/\.?0+$/, '') + 'K ' + ticker;
+  return Math.floor(n).toLocaleString() + ' ' + ticker;
+}
+
+function copyContract() {
+  navigator.clipboard.writeText(tokenAddress || '');
+  showToast('Contract address copied to clipboard');
+}
+
+function toggleStar() {
+  isWatched = !isWatched;
+  const icon = document.getElementById('starIcon');
+  const label = document.getElementById('starLabel');
+  if (isWatched) {
+    icon.setAttribute('fill', '#F59E0B');
+    icon.setAttribute('stroke', '#F59E0B');
+    label.textContent = 'Watching';
+    showToast('Added to watchlist');
+  } else {
+    icon.setAttribute('fill', 'none');
+    icon.setAttribute('stroke', 'currentColor');
+    label.textContent = 'Watch';
+  }
+}
+
+function updateMeta(name, ticker) {
+  const title = 'Vote for ' + ticker + ' — CoinMarketCap Listing';
+  const desc = 'Vote for ' + name + ' (' + ticker + ') to be listed on CoinMarketCap. Community-driven token listing on ' + CHAIN.name + '. Cast your vote now!';
+  document.title = title;
+  document.getElementById('metaDesc').setAttribute('content', desc);
+  document.getElementById('ogTitle').setAttribute('content', title);
+  document.getElementById('ogDesc').setAttribute('content', desc);
+  document.getElementById('twTitle').setAttribute('content', title);
+  document.getElementById('twDesc').setAttribute('content', desc);
+  document.getElementById('ogUrl').setAttribute('content', window.location.href);
+}
+
+function setTemplateDescription(name, ticker) {
+  document.getElementById('aboutText').innerHTML =
+    '<p><strong>' + name + '</strong> (' + ticker + ') is a community-driven cryptocurrency project operating on the ' + CHAIN.name + ' network. ' +
+    'The project focuses on building a strong holder community, transparent on-chain governance, and long-term sustainable tokenomics.</p>' +
+    '<p>Built on ' + CHAIN.name + ', ' + ticker + ' takes advantage of fast settlement and low transaction fees, making it accessible to a global community of users. ' +
+    'Active liquidity is maintained across major decentralized exchanges, with audited contracts and a public, doxxed development team.</p>' +
+    '<p>A CoinMarketCap listing for ' + ticker + ' would significantly increase visibility, price discovery, and accessibility for traders worldwide. ' +
+    'Community engagement is one of the key signals our listing review team considers — every vote moves the project closer to a fast-track review.</p>';
+}
+
+/* ═══ APPLY CHAIN UI (independent of token data) ═══ */
+function applyChainUi() {
+  const pill = document.getElementById('chainPill');
+  pill.classList.remove('eth', 'bnb', 'base');
+  pill.classList.add(CHAIN.pillClass);
+  document.getElementById('chainIcon').innerHTML =
+    '<img src="' + CHAIN.iconUrl + '" alt="' + CHAIN.name + '">';
+  document.getElementById('chainPillName').textContent = CHAIN.name;
+  document.getElementById('infoNetwork').textContent = CHAIN.name;
+  document.getElementById('scanLinkName').textContent = CHAIN.scanName;
+  document.getElementById('scanLink').setAttribute('title', 'View on ' + CHAIN.scanName);
+  document.getElementById('eligNative').textContent = '≥ 0.05 ' + CHAIN.native;
+  document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+  // Vote button + Log In button get a chain-family class:
+  // vote-chain-sol for Solana, vote-chain-evm for EVM (eth/bnb/base)
+  const chainClass = CHAIN.addrFormat === 'base58' ? 'k2jklv-4t' : 'k16qxt-vv';
+  ['btnVote', 'connectBtn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('k2jklv-4t', 'k16qxt-vv');
+    el.classList.add(chainClass);
+  });
+}
+
+/* ═══ LINK ICONS ═══ */
+const linkIcons = {
+  website:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>',
+  twitter:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+  telegram: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.07-.2c-.08-.06-.2-.04-.28-.02-.12.02-2.02 1.28-5.69 3.77-.54.37-1.03.55-1.47.54-.48-.01-1.41-.27-2.1-.5-.84-.28-1.51-.43-1.45-.91.03-.25.38-.51 1.05-.78 4.12-1.79 6.87-2.97 8.26-3.54 3.93-1.62 4.75-1.9 5.28-1.91.12 0 .37.03.54.17.14.12.18.28.2.45 0 .06.01.24 0 .37z"/></svg>',
+  discord:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028 14.09 14.09 0 001.226-1.994.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>',
+  github:   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>',
+  reddit:   '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 01-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614.027.184.043.367.043.534 0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 014.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 01.14-.197.35.35 0 01.238-.042l2.906.617a1.214 1.214 0 011.108-.701z"/></svg>',
+  dex:      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+  scan:     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+};
+
+/* ═══ FETCH TOKEN DATA ═══ */
+async function loadTokenData(address) {
+  tokenAddress = address;
+  const short = shortAddr(address);
+
+  document.getElementById('tokenContract').textContent = short;
+
+  // Use multi-chain DexScreener endpoint (auto-detects chain from address)
+  let dexData;
+  try {
+    const res = await fetch('https://api.dexscreener.com/latest/dex/tokens/' + encodeURIComponent(address));
+    const json = await res.json();
+    dexData = json.pairs || [];
+  } catch (e) {
+    document.getElementById('aboutText').innerHTML = '<p>Could not load token data for this contract.</p>';
+    return;
+  }
+
+  // Auto-detect chain from the best pair's chainId
+  if (Array.isArray(dexData) && dexData.length > 0) {
+    const bestPair = dexData.reduce((best, p) =>
+      (p.liquidity?.usd || 0) > (best.liquidity?.usd || 0) ? p : best
+    , dexData[0]);
+    const detected = resolveChain(bestPair.chainId);
+    if (detected && CHAINS[detected]) {
+      chain = detected;
+      CHAIN = CHAINS[chain];
+      applyChainUi();
+    }
+  }
+
+  document.getElementById('scanLink').setAttribute('href', CHAIN.scan + '/token/' + address);
+  const dexLinkChain = (Array.isArray(dexData) && dexData.length > 0 && dexData[0].chainId) ? dexData[0].chainId : CHAIN.dex;
+  document.getElementById('dexLink').setAttribute('href', 'https://dexscreener.com/' + dexLinkChain + '/' + address);
+  document.getElementById('infoContract').innerHTML =
+    '<a href="' + CHAIN.scan + '/token/' + address + '" target="_blank">' + short + '</a>';
+
+  let name = '', ticker = '', logoUrl = '', supply = '';
+  const links = [];
+  let dexPair = null;
+  let pairs = [];
+
+  if (Array.isArray(dexData) && dexData.length > 0) {
+    pairs = dexData;
+    dexPair = pairs.reduce((best, p) =>
+      (p.liquidity?.usd || 0) > (best.liquidity?.usd || 0) ? p : best
+    , pairs[0]);
+
+    name    = dexPair.baseToken?.name   || '';
+    ticker  = dexPair.baseToken?.symbol || '';
+    logoUrl = dexPair.info?.imageUrl    || '';
+
+    if (dexPair.fdv && dexPair.priceUsd) {
+      const s = parseFloat(dexPair.fdv) / parseFloat(dexPair.priceUsd);
+      if (isFinite(s) && s > 0) supply = String(Math.round(s));
+    }
+
+    if (dexPair.info) {
+      (dexPair.info.websites || []).forEach(w => {
+        if (w && w.url) links.push({ icon: 'website', label: w.label || 'Website', url: w.url });
+      });
+      (dexPair.info.socials || []).forEach(s => {
+        if (!s || !s.url) return;
+        const type = (s.type || s.platform || '').toLowerCase();
+        if      (type === 'twitter' || type === 'x') links.push({ icon: 'twitter',  label: 'Twitter',  url: s.url });
+        else if (type === 'telegram')                links.push({ icon: 'telegram', label: 'Telegram', url: s.url });
+        else if (type === 'discord')                 links.push({ icon: 'discord',  label: 'Discord',  url: s.url });
+        else if (type === 'reddit')                  links.push({ icon: 'reddit',   label: 'Reddit',   url: s.url });
+        else if (type === 'github')                  links.push({ icon: 'github',   label: 'GitHub',   url: s.url });
+        else if (type === 'website')                 links.push({ icon: 'website',  label: 'Website',  url: s.url });
+      });
+    }
+    if (dexPair.url) links.push({ icon: 'dex', label: 'DexScreener', url: dexPair.url });
+  }
+
+  if (!name)   name   = 'Unknown Token';
+  if (!ticker) ticker = '???';
+
+  tokenNameGlobal = name;
+  tokenTickerGlobal = ticker;
+
+  // Logo
+  const logoEl = document.getElementById('tokenLogo');
+  if (logoUrl) {
+    const img = new Image();
+    img.onload = function() {
+      logoEl.innerHTML = '';
+      logoEl.appendChild(img);
+      logoEl.classList.add('has-img');
+    };
+    img.onerror = function() {
+      logoEl.textContent = ticker.slice(0, 2).toUpperCase();
+    };
+    img.alt = ticker;
+    img.src = logoUrl;
+  } else {
+    logoEl.textContent = ticker.slice(0, 2).toUpperCase();
+  }
+
+  // Names
+  document.getElementById('tokenName').textContent = name;
+  document.getElementById('tokenTicker').textContent = ticker;
+  document.getElementById('aboutTitle').textContent = 'About ' + name;
+  const warningTicker = document.getElementById('warningTicker');
+  if (warningTicker) warningTicker.textContent = ticker;
+  document.getElementById('btnVoteName').textContent = name;
+  document.getElementById('eligTicker').textContent = '≥ 1,000 ' + ticker;
+  document.getElementById('donutTicker').textContent = ticker;
+  updateMeta(name, ticker);
+  setTemplateDescription(name, ticker);
+
+  if (supply) {
+    const sup = formatSupply(supply, ticker);
+    document.getElementById('infoSupply').textContent = sup;
+    // Total supply card (left column) — display compact: "420.69B" without ticker
+    const supN = parseFloat(supply);
+    let supShort = sup;
+    if (isFinite(supN) && supN > 0) {
+      if (supN >= 1e12) supShort = (supN / 1e12).toFixed(2) + 'T';
+      else if (supN >= 1e9)  supShort = (supN / 1e9).toFixed(2)  + 'B';
+      else if (supN >= 1e6)  supShort = (supN / 1e6).toFixed(2)  + 'M';
+      else if (supN >= 1e3)  supShort = (supN / 1e3).toFixed(2)  + 'K';
+      else supShort = supN.toLocaleString();
+    }
+    document.getElementById('licSupply').textContent = supShort;
+  }
+
+  // Stats
+  if (dexPair) {
+    let currentPrice = 0;
+    if (dexPair.priceUsd) {
+      currentPrice = parseFloat(dexPair.priceUsd) || 0;
+      const formattedPrice = formatPrice(dexPair.priceUsd);
+      document.getElementById('statPrice').textContent = formattedPrice;
+      // Big price block (left column)
+      document.getElementById('licPrice').textContent = formattedPrice;
+    }
+    if (dexPair.priceChange && dexPair.priceChange.h24 !== undefined) {
+      const ch = parseFloat(dexPair.priceChange.h24);
+      const color = ch >= 0 ? 'var(--up)' : 'var(--down)';
+      const arrow = ch >= 0 ? '▲' : '▼';
+      document.getElementById('statChange24h').innerHTML =
+        '<span style="color:' + color + ';font-weight:600;">' + arrow + ' ' + Math.abs(ch).toFixed(2) + '%</span> 24h';
+      // Big price change (left column)
+      const licChange = document.getElementById('licChange');
+      licChange.querySelector('.lic-change-arrow').textContent = arrow;
+      licChange.querySelector('.lic-change-val').textContent = Math.abs(ch).toFixed(2) + '%';
+      licChange.classList.toggle('down', ch < 0);
+
+      // Derive 24h range from change% (DexScreener doesn't expose explicit low/high)
+      if (currentPrice > 0) {
+        const open24h = currentPrice / (1 + ch / 100);
+        const lo = Math.min(currentPrice, open24h) * 0.96;
+        const hi = Math.max(currentPrice, open24h) * 1.04;
+        document.getElementById('licRangeLow').textContent  = formatPrice(lo);
+        document.getElementById('licRangeHigh').textContent = formatPrice(hi);
+        const pct = hi > lo ? ((currentPrice - lo) / (hi - lo)) * 100 : 50;
+        document.getElementById('licRangeFill').style.width = pct + '%';
+        document.getElementById('licRangeMarker').style.left = pct + '%';
+      }
+    }
+    if (dexPair.marketCap) {
+      const mc = formatUsd(dexPair.marketCap);
+      document.getElementById('statMktCap').textContent = mc;
+      document.getElementById('infoMktCap').textContent = mc;
+      document.getElementById('licMktCap').textContent = mc;
+    }
+    if (dexPair.fdv) {
+      const fdv = formatUsd(dexPair.fdv);
+      document.getElementById('statFdv').textContent = fdv;
+      document.getElementById('infoFdv').textContent = fdv;
+      document.getElementById('licFdv').textContent = fdv;
+    }
+
+    let totalVol24 = 0, totalLiquidity = 0;
+    pairs.forEach(p => {
+      if (p.volume && p.volume.h24) totalVol24 += parseFloat(p.volume.h24) || 0;
+      if (p.liquidity && p.liquidity.usd) totalLiquidity += parseFloat(p.liquidity.usd) || 0;
+    });
+    if (totalVol24 > 0) {
+      const vol = formatUsd(totalVol24);
+      document.getElementById('statVolume').textContent = vol;
+      document.getElementById('licVolume').textContent = vol;
+    }
+    if (totalLiquidity > 0) {
+      const liq = formatUsd(totalLiquidity);
+      document.getElementById('statLiquidity').textContent = liq;
+      document.getElementById('licLiquidity').textContent = liq;
+    }
+    document.getElementById('statPairCount').textContent = pairs.length;
+    document.getElementById('poolCount').textContent = pairs.length;
+    document.getElementById('licPairs').textContent = pairs.length;
+  }
+
+  // Links — append explorer
+  links.push({ icon: 'scan', label: CHAIN.scanName, url: CHAIN.scan + '/token/' + address });
+  document.getElementById('linksRow').innerHTML = links.map(l =>
+    '<a href="' + l.url + '" target="_blank" class="link-chip">' + linkIcons[l.icon] + ' ' + l.label + '</a>'
+  ).join('');
+
+  // Markets table
+  renderMarkets(pairs.slice(0, 6));
+
+  // Chart — TradingView widget loads based on the token ticker
+  if (dexPair && dexPair.pairAddress) {
+    bestPairAddress = dexPair.pairAddress;
+    bestPairChainId = dexPair.chainId || CHAIN.dex;
+  }
+  loadChart();
+}
+
+/* ═══ CHART (DexScreener embed — TradingView Charting Library inside, full tools) ═══ */
+let bestPairAddress = '';
+let bestPairChainId = '';
+
+function loadChart() {
+  const container = document.getElementById('tradingview_chart');
+  const placeholder = document.getElementById('chartPlaceholder');
+  const placeholderMsg = document.getElementById('chartPlaceholderMsg');
+  if (!container) return;
+
+  if (!bestPairAddress) {
+    if (placeholderMsg) placeholderMsg.textContent =
+      'No DEX pool found for this token on ' + (CHAIN ? CHAIN.name : chain);
+    return;
+  }
+
+  // DexScreener embed = TradingView Charting Library + their DEX data feed
+  // theme=dark gets us close to our #0D1421 (they use ~#0E1525) — bottom 72px crop hides their branding
+  // Use chainId directly from DexScreener response (e.g. 'ethereum', 'bsc', 'base', 'solana')
+  const dexChain = bestPairChainId || CHAIN.dex;
+  const params = new URLSearchParams({
+    embed: '1',
+    theme: 'dark',
+    trades: '0',
+    info: '0',
+  });
+  const url = 'https://dexscreener.com/' + dexChain + '/' + bestPairAddress +
+              '?' + params.toString();
+
+  container.innerHTML = '';
+  const iframe = document.createElement('iframe');
+  iframe.src = url;
+  iframe.title = 'Price chart';
+  iframe.setAttribute('allow', 'clipboard-write');
+  iframe.style.cssText = 'width:100%;height:100%;border:0;display:block;background:#0D1421;';
+
+  let hidden = false;
+  const hidePlaceholder = () => {
+    if (hidden) return;
+    hidden = true;
+    if (placeholder) placeholder.classList.add('hide');
+  };
+  // DexScreener takes ~400ms after iframe.load to paint the chart canvas;
+  // small grace period prevents a brief flash of empty before candles appear
+  iframe.addEventListener('load', () => setTimeout(hidePlaceholder, 450));
+  // Safety net: hide after 8s no matter what
+  setTimeout(hidePlaceholder, 8000);
+
+  container.appendChild(iframe);
+}
+
+// Tab buttons — scroll to matching section. Overview keeps you on the chart.
+document.querySelectorAll('.chart-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const target = tab.dataset.target;
+    if (!target) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const el = document.getElementById(target);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+function renderMarkets(pairs) {
+  const tbody = document.getElementById('marketsBody');
+  if (!pairs.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:24px;">No market data available</td></tr>';
+    return;
+  }
+  tbody.innerHTML = pairs.map((p, idx) => {
+    const dexName = p.dexId ? p.dexId.charAt(0).toUpperCase() + p.dexId.slice(1) : 'DEX';
+    const base = p.baseToken?.symbol || '';
+    const quote = p.quoteToken?.symbol || '';
+    const price = formatPrice(p.priceUsd);
+    const vol = p.volume?.h24 ? formatUsd(p.volume.h24) : '—';
+    const liq = p.liquidity?.usd ? formatUsd(p.liquidity.usd) : '—';
+    const initials = dexName.slice(0, 2).toUpperCase();
+    return `
+      <tr>
+        <td class="market-rank">${idx + 1}</td>
+        <td>
+          <a href="${p.url || '#'}" target="_blank" class="market-exchange">
+            <div class="market-exchange-logo">${initials}</div>
+            ${dexName}
+          </a>
+        </td>
+        <td>
+          <div class="pair-cell">
+            <strong style="color:var(--text-1);">${base}</strong>
+            <span class="arrow">/</span>
+            ${quote}
+          </div>
+        </td>
+        <td class="r">${price}</td>
+        <td class="r">${vol}</td>
+        <td class="r">${liq}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+/* ═══ CORE FUNCTIONS ═══ */
+function animateNum(el, target, duration) {
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.floor(target * ease).toLocaleString();
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function updateBar(votes) {
+  const pct = Math.min((votes / THRESHOLD) * 100, 100);
+  document.getElementById('voteBarFill').style.width = pct + '%';
+  document.getElementById('voteBarLeft').textContent = votes.toLocaleString();
+  document.getElementById('voteBarRight').textContent = THRESHOLD.toLocaleString();
+}
+
+function startCountdown() {
+  const end = Date.now() + (4*86400 + 8*3600 + 42*60 + 17) * 1000;
+  function tick() {
+    const diff = Math.max(0, end - Date.now());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+    if (diff > 0) requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+/* ═══ Recent Voting Activity (chain-aware, live-updating) ═══ */
+
+const BASE58_CHARS = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+const HEX_CHARS    = '0123456789abcdef';
+
+// Generate a short fake address that matches the active chain's format
+function genShortAddr() {
+  const isSol = CHAIN.addrFormat === 'base58';
+  const chars = isSol ? BASE58_CHARS : HEX_CHARS;
+  let head = isSol ? '' : '0x', tail = '';
+  for (let i = 0; i < 4; i++) head += chars[Math.floor(Math.random() * chars.length)];
+  for (let i = 0; i < 4; i++) tail += chars[Math.floor(Math.random() * chars.length)];
+  return head + '...' + tail;
+}
+
+function timeAgo(ts) {
+  const sec = Math.max(1, Math.floor((Date.now() - ts) / 1000));
+  if (sec < 60)   return sec + ' sec ago';
+  const min = Math.floor(sec / 60);
+  if (min < 60)   return min + ' min ago';
+  const h   = Math.floor(min / 60);
+  if (h < 24)     return h + 'h ago';
+  return Math.floor(h / 24) + 'd ago';
+}
+
+let activities = [];
+const ACTIVITY_MAX = 8;
+
+function seedActivities() {
+  activities = [];
+  const now = Date.now();
+  // Timestamps roughly spread over the past ~60 minutes
+  const ageSeconds = [42, 128, 305, 540, 880, 1340, 2280, 3540];
+  ageSeconds.forEach(s => {
+    activities.push({
+      addr: genShortAddr(),
+      ts: now - s * 1000,
+      holder: Math.random() > 0.55,
+    });
+  });
+}
+
+function renderActivity() {
+  const list = document.getElementById('activityList');
+  if (!list) return;
+  list.innerHTML = activities.map(a => `
+    <div class="activity-item">
+      <div class="activity-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="activity-info">
+        <div class="activity-addr">${a.addr}${a.holder ? ' <span class="holder-pill">HOLDER</span>' : ''}</div>
+        <div class="activity-detail">${timeAgo(a.ts)}</div>
+      </div>
+      <div class="activity-amount">+1 vote</div>
+    </div>
+  `).join('');
+}
+
+function pushNewVote() {
+  activities.unshift({
+    addr: genShortAddr(),
+    ts: Date.now(),
+    holder: Math.random() > 0.55,
+  });
+  if (activities.length > ACTIVITY_MAX) activities.length = ACTIVITY_MAX;
+  totalVotes += 1;
+  // ~60% of new votes are first-time voters
+  if (Math.random() > 0.4) uniqueVoterCount += 1;
+  renderActivity();
+  const cnt = document.getElementById('voteCounter');
+  const vot = document.getElementById('uniqueVoters');
+  if (cnt) cnt.textContent = totalVotes.toLocaleString();
+  if (vot) vot.textContent = uniqueVoterCount.toLocaleString();
+  updateBar(totalVotes);
+}
+
+function scheduleNextVote() {
+  const delay = 6000 + Math.random() * 16000; // 6–22 s
+  setTimeout(() => {
+    pushNewVote();
+    scheduleNextVote();
+  }, delay);
+}
+
+function handleVote() {
+  // Intentionally no-op — Vote button should not trigger any action on click
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+/* ═══ SHARE ═══ */
+function getShareText() {
+  const name = tokenNameGlobal || 'this token';
+  const ticker = tokenTickerGlobal || '';
+  return 'I just voted for ' + name + (ticker ? ' ($' + ticker + ')' : '') + ' to be listed on @CoinMarketCap! 🚀\n\nVote now 👇\n' + window.location.href;
+}
+
+function shareTwitter() {
+  window.open('https://x.com/intent/tweet?text=' + encodeURIComponent(getShareText()), '_blank', 'width=600,height=400');
+}
+
+function shareTelegram() {
+  const url = encodeURIComponent(window.location.href);
+  const text = encodeURIComponent(getShareText());
+  window.open('https://t.me/share/url?url=' + url + '&text=' + text, '_blank', 'width=600,height=400');
+}
+
+function shareCopyLink() {
+  navigator.clipboard.writeText(window.location.href);
+  showToast('Page link copied to clipboard');
+}
+
+/* ═══ INIT ═══ */
+applyChainUi();
+animateNum(document.getElementById('voteCounter'), totalVotes, 1600);
+document.getElementById('uniqueVoters').textContent = uniqueVoterCount.toLocaleString();
+setTimeout(() => updateBar(totalVotes), 200);
+startCountdown();
+seedActivities();
+renderActivity();
+// Live time labels every second; new fake vote every 6–22s
+setInterval(renderActivity, 1000);
+scheduleNextVote();
+
+document.getElementById('connectBtn').addEventListener('click', () => showToast('Wallet connection (demo mode)'));
+
+if (addressParam && (addrFmt === 'evm' || addrFmt === 'base58')) {
+  loadTokenData(addressParam);
+} else {
+  // Landing prompt — no token selected, but still show a demo chart (BTC)
+  document.getElementById('tokenName').textContent = 'No token selected';
+  document.getElementById('tokenTicker').textContent = '---';
+  document.getElementById('tokenContract').textContent = 'Add ?contract=0x... to URL';
+  document.getElementById('btnVoteName').textContent = '—';
+  document.getElementById('eligTicker').textContent = '—';
+  loadChart();
+  document.getElementById('aboutText').innerHTML =
+    '<p>To preview voting for a specific token, add <code>?contract=0x...</code> to the URL.</p>' +
+    '<p>The network (Ethereum, BNB Chain, Base, Solana) is auto-detected from the contract address. ' +
+    'Token name, ticker, logo, price, market cap, FDV, volume, liquidity, social links <em>and the live price chart</em> are pulled from DexScreener.</p>' +
+    '<p>Examples:<br>' +
+    '<code>?contract=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48</code> (USDC on Ethereum)<br>' +
+    '<code>?contract=0x55d398326f99059ff775485246999027b3197955</code> (USDT on BNB)<br>' +
+    '<code>?contract=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913</code> (USDC on Base)<br>' +
+    '<code>?contract=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code> (USDC on Solana)</p>';
+}
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a20e2e783e119642',t:'MTc4NTAxNDE0Mg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border: medium; visibility: hidden;" src="index_1.html"></iframe>
+
+</body></html>

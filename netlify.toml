@@ -1,0 +1,26 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+  edge_functions = "netlify/edge-functions"
+
+# Edge function intercepts /?contract= and injects OG tags
+[[edge_functions]]
+  path = "/"
+  function = "preview"
+
+# OG image generator
+[[edge_functions]]
+  path = "/og-image"
+  function = "og"
+
+# Votes API
+[[redirects]]
+  from = "/api/votes"
+  to = "/.netlify/functions/votes"
+  status = 200
+
+# Static files
+[[redirects]]
+  from = "/*"
+  to = "/:splat"
+  status = 200
