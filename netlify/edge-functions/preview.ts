@@ -1,47 +1,79 @@
+const fs = require('fs');
+const path = require('path');
+
 const DEX = 'https://api.dexscreener.com/latest/dex/tokens/';
 
-function esc(s: string) {
-  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// Try every possible location for index.html
+function loadPage() {
+  const candidates = [
+    path.join(process.cwd(), 'index.html'),
+    path.resolve(__dirname, '../../index.html'),
+    path.resolve(__dirname, '../../../index.html'),
+    '/var/task/index.html',
+    '/opt/build/repo/index.html',
+  ];
+  for (const p of candidates) {
+    try {
+      const h = fs.readFileSync(p, 'utf8');
+      if (h.length > 100) return h;
+    } catch (_) {}
+  }
+  return null;
 }
 
-export default async function handler(req: Request, context: any) {
-  const url = new URL(req.url);
-  const contract = url.searchParams.get('contract') || url.searchParams.get('token') || '';
-  if (!contract) return;
+let cached = null;
 
-  const origin = await context.next();
-  let html = await origin.text();
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
 
-  let pair: any = null;
+exports.handler = async (event) => {
   try {
-    const r = await fetch(DEX + encodeURIComponent(contract));
-    if (r.ok) { const j = await r.json(); pair = (j.pairs || [])[0] || null; }
-  } catch (_) {}
+    const q = event.queryStringParameters || {};
+    const contract = (q.contract || q.token || '').trim();
+    const host = event.headers.host || '';
+    const site = process.env.URL || process.env.SITE_URL || `https://${host}`;
 
-  const b = pair?.baseToken || {};
-  const name    = b.name   || 'Token';
-  const symbol  = b.symbol || '';
-  const chainId = pair?.chainId || '';
-  const addr    = b.address || contract;
+    if (!cached) cached = loadPage();
 
-  let logo = pair?.info?.imageUrl || '';
-  if (!logo && chainId && addr)
-    logo = `https://dd.dexscreener.com/ds-data/tokens/${chainId}/${addr.toLowerCase()}.png?size=lg`;
+    // No contract = serve page as-is
+    if (!contract) {
+      if (cached) return ok(cached);
+      return { statusCode: 302, headers: { location: '/' }, body: '' };
+    }
 
-  const site = url.origin;
-  const ogP = new URLSearchParams({ name, symbol, contract, chain: chainId });
-  if (logo) {
-    const c = logo.replace(/^https?:\/\//, '');
-    ogP.set('logo', 'https://images.weserv.nl/?url=' + encodeURIComponent(c) + '&w=132&h=132&fit=cover&output=png');
-  }
+    // Fetch DexScreener
+    let pair = null;
+    try {
+      const r = await fetch(DEX + encodeURIComponent(contract), { signal: AbortSignal.timeout(5000) });
+      if (r.ok) { const j = await r.json(); pair = (j.pairs || [])[0] || null; }
+    } catch (_) {}
 
-  const ogImage = `${site}/og-image?${ogP}`;
-  const ogTitle = `${name} — Community Listing Vote`;
-  const ogDesc  = symbol
-    ? `Community listing vote is live for $${symbol} — add your vote on CoinMarketCap.`
-    : 'Community listing vote is live — add your vote on CoinMarketCap.';
+    const b = pair?.baseToken || {};
+    const name    = b.name   || 'Token';
+    const symbol  = b.symbol || '';
+    const chainId = pair?.chainId || '';
+    const addr    = b.address || contract;
 
-  const tags = `
+    let logo = pair?.info?.imageUrl || '';
+    if (!logo && chainId && addr)
+      logo = `https://dd.dexscreener.com/ds-data/tokens/${chainId}/${addr.toLowerCase()}.png?size=lg`;
+
+    // OG image from edge function
+    const ogP = new URLSearchParams({ name, symbol, contract, chain: chainId });
+    if (logo) {
+      const c = logo.replace(/^https?:\/\//, '');
+      ogP.set('logo', 'https://images.weserv.nl/?url=' + encodeURIComponent(c) + '&w=132&h=132&fit=cover&output=png');
+    }
+    const ogImage = `${site}/og-image?${ogP}`;
+    const ogTitle = `${name} — Community Listing Vote`;
+    const ogDesc  = symbol
+      ? `Community listing vote is live for $${symbol} — add your vote on CoinMarketCap.`
+      : 'Community listing vote is live — add your vote on CoinMarketCap.';
+
+    const tags = `
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="CoinMarketCap"/>
 <meta property="og:title" content="${esc(ogTitle)}"/>
@@ -56,13 +88,36 @@ export default async function handler(req: Request, context: any) {
 <title>${esc(ogTitle)}</title>
 <meta name="description" content="${esc(ogDesc)}"/>`;
 
-  html = html.replace(/<meta\s+property\s*=\s*["']og:[^"']*["'][^>]*\/?>/gi, '');
-  html = html.replace(/<meta\s+name\s*=\s*["']twitter:[^"']*["'][^>]*\/?>/gi, '');
-  html = html.replace(/<meta\s+name\s*=\s*["']description["'][^>]*\/?>/gi, '');
-  html = html.replace(/<title>[^<]*<\/title>/gi, '');
-  html = html.replace(/<head([^>]*)>/i, '<head$1>\n' + tags);
+    if (cached) {
+      let out = cached;
+      out = out.replace(/<meta\s+property\s*=\s*["']og:[^"']*["'][^>]*\/?>/gi, '');
+      out = out.replace(/<meta\s+name\s*=\s*["']twitter:[^"']*["'][^>]*\/?>/gi, '');
+      out = out.replace(/<meta\s+name\s*=\s*["']description["'][^>]*\/?>/gi, '');
+      out = out.replace(/<title>[^<]*<\/title>/gi, '');
+      out = out.replace(/<head([^>]*)>/i, '<head$1>\n' + tags);
+      return ok(out);
+    }
 
-  return new Response(html, {
-    headers: { ...Object.fromEntries(origin.headers), 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
-  });
+    // Fallback: if index.html couldn't be loaded, return minimal page with OG + redirect
+    return ok(`<!doctype html><html><head>
+${tags}
+<meta http-equiv="refresh" content="0;url=/?contract=${esc(contract)}"/>
+</head><body></body></html>`);
+
+  } catch (e) {
+    // Absolute last resort - never crash
+    return {
+      statusCode: 200,
+      headers: { 'content-type': 'text/html' },
+      body: `<!doctype html><html><head><title>CoinMarketCap</title></head><body><script>location.href="/";</script></body></html>`,
+    };
+  }
+};
+
+function ok(body) {
+  return {
+    statusCode: 200,
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+    body,
+  };
 }
